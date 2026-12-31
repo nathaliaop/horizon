@@ -41,15 +41,18 @@
   /* Train: the week in a list, and what is picked beside it. */
   main.desk { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 24px; }
   main.desk > .title { position: absolute; clip-path: inset(50%); pointer-events: none; }
-  .picks { align-self: start; position: sticky; top: 88px; padding: 12px; display: grid; }
-  .picks h3 { font-size: 18px; margin: 8px 10px 2px; }
-  .picks h3:first-child { margin-top: 0; }
-  .picks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; border-radius: 12px; line-height: 1.25; }
-  .picks b { display: block; font-size: 15px; }
-  .picks .sub { display: block; font-size: 13px; color: var(--deep); }
-  .picks button:hover { background: var(--off); }
-  .picks button[aria-current] { background: var(--accent); color: var(--on); }
-  .picks button[aria-current] .sub { color: inherit; }
+  .picks { align-self: start; position: sticky; top: 88px; display: grid; gap: 18px; }
+  .picks h3 { font: 800 14px/1.2 var(--body); color: var(--deep); margin: 0 14px 6px; }
+  .group { overflow: hidden; border: 1px solid var(--rule); border-radius: 18px; background: var(--sheet); }
+  .group button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 6px 14px; line-height: 1.25; text-align: left; }
+  .group button + button { border-top: 1px solid var(--rule); }
+  .group b { display: block; font-size: 15px; }
+  .group .sub { display: block; font-size: 13px; color: var(--deep); }
+  .group button > svg:last-child { flex: none; color: var(--deep); }
+  .group button:focus-visible { outline-offset: -4px; }
+  .group button:hover { background: var(--off); }
+  .group button[aria-current] { background: var(--accent); color: var(--on); }
+  .group button[aria-current] :is(.sub, svg) { color: inherit; }
   .desk > section > .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .desk > section > .flow > .tile:first-child { grid-column: 1 / -1; }
   .desk .one-move { grid-row: 1 / span 3; }
