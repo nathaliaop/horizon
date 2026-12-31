@@ -1,5 +1,5 @@
 // Network first, so an update shows at once. The last good copy opens when offline.
-const CACHE = 'horizon-v5';
+const CACHE = 'horizon-v6';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './icon.svg'])).then(() => self.skipWaiting()));
 });

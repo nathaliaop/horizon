@@ -13,7 +13,7 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>
-    <color name="night">#8C2B2B</color>
+    <color name="night">#B04125</color>
     <color name="paper">#F8E7DC</color>
     <color name="ink">#4A1F18</color>
     <color name="violet">#C44D2D</color>
