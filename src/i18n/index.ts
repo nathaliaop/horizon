@@ -24,7 +24,7 @@ const fill = (text: string, vars: Vars) => text.replace(/\{(\w+)\}/g, (all, name
 
 /** A sentence of the interface. */
 export const t = (key: Key, vars: Vars = {}): string => fill(lang === 'pt' ? pt[key] : plain(key), vars);
-/** A name that comes from the catalogue or the diary. What she typed herself comes back untouched. */
+/** A name that comes from the catalogue or the diary. What they typed themselves comes back untouched. */
 export const say = (text: string, context?: string): string => {
   const said = lang === 'pt' ? (context && words.get(`${text}|${context}`)) || words.get(text) || getMine().words[text] || text : text;
   return words.has(text) ? withNames(said) : said;

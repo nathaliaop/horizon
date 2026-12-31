@@ -54,9 +54,9 @@ test('her names take the place of the ones in the story, in both languages', () 
   for (const lang of ['en', 'pt'] as const) { setLang(lang); expect(Object.keys({ ...ptData }).map((k) => say(k)).filter((x) => invented.test(x))).toEqual([]); }
   // A place that shares a name with someone keeps it.
   expect(say('San Pedro')).toBe('San Pedro');
-  // The race and its stop on the map are hers too.
+  // The race and its stop on the map are theirs too.
   expect([say('Lagoa Santa'), getMine().race]).toEqual(['Old Harbour', 'Harbour Run']);
-  // What she typed herself stays as typed.
+  // What they typed themselves stays as typed.
   expect(say('Bolo do Jack')).toBe('Bolo do Jack');
   setMine('broken');
   expect(getMine().why).toBeNull();

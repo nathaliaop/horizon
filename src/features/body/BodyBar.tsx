@@ -7,10 +7,10 @@ export const BodyBar = ({ fatPct, weightKg, muscleKg, slim, children }: { fatPct
   const share = muscleKg ? (muscleKg / weightKg) * 100 : 0;
   // A scale that calls all of the lean mass muscle leaves nothing to split.
   const split = share > 0 && share < lean;
-  const parts = split ? [[fatPct, 'fat', ''], [share, 'lean', t('Muscle')], [lean - share, 'rest', t('Rest|body')]] as const : [[fatPct, 'fat', ''], [lean, 'lean', t('Lean')]] as const;
+  const parts = split ? [[fatPct, 'fat', t('Fat')], [share, 'lean', t('Muscle')], [lean - share, 'rest', t('Rest|body')]] as const : [[fatPct, 'fat', t('Fat')], [lean, 'lean', t('Lean')]] as const;
   return (
     <div className={slim ? 'body-bar slim' : 'body-bar'}>
-      {parts.map(([pct, tone, name]) => <span key={tone} style={{ width: `${pct}%`, background: `var(--${tone})` }}>{!slim && <b>{name && <i>{name}</i>}{num(pct, 1)}%</b>}</span>)}
+      {parts.map(([pct, tone, name]) => <span key={tone} style={{ width: `${pct}%`, background: `var(--${tone})` }}>{!slim && <b><i>{name}</i>{num(pct, 1)}%</b>}</span>)}
       {children}
     </div>
   );

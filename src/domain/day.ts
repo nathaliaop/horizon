@@ -100,7 +100,7 @@ export const morningPlan = (s: HorizonState, today: DateKey): { moves: number; t
 export const moveSets = (day: DayLog, id: Id): boolean[] =>
   Array.from({ length: MOVE_SETS }, (_, i) => day.moves?.[id]?.[i] ?? day.mobility.includes(id));
 
-/** Anything logged at all: she showed up. */
+/** Anything logged at all: they showed up. */
 export const isActive = (day: DayLog): boolean => day.waterMl > 0 || day.meds.length > 0 || day.care.length > 0 || mealsLogged(day) > 0 || day.cardio.some((c) => c.minutes >= 10)
     || day.sleep !== undefined || day.weightKg !== undefined || day.steps !== undefined || day.mobility.length > 0
     || Object.keys(day.checkIn).length > 0 || trained(day);

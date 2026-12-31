@@ -13,7 +13,7 @@ import { AddResult } from './ReadFiles';
 
 /** So many names fit in the sentence. */
 const NAMED = 4;
-/** What is outside its range first, then an overview by group and the main results, each beside the one before. A tap says what it is; what it means for her is for the doctor. */
+/** What is outside its range first, then an overview by group and the main results, each beside the one before. A tap says what it is; what it means for them is for the doctor. */
 export const BloodCard = () => {
   const { state, today } = useHorizon();
   const [popup, setPopup] = useState<'add' | 'edit' | null>(null);
@@ -42,13 +42,14 @@ export const BloodCard = () => {
         {test && state.bloods.length > 1 && <Menu label={t('Blood test from')} options={state.bloods.map((b) => ({ value: b.date, label: dateSeen(b.date, today) })).reverse()} value={test.date} onPick={setPicked} />}</div>
       {!test && <p style={{ marginTop: 10 }}>{t('Upload the results, to compare one test with the next.')}</p>}
       {gone && <div className="line"><span className="grow"><span className="name">{t('Blood test removed')}</span><span className="sub">{dateSeen(gone.date, today)}</span></span><Btn onClick={() => { run(logBlood(gone)); setGone(null); }}>{t('Undo')}</Btn></div>}
+      <div className="blood-cols"><div>
       {ranged.length > 0 && !out.length && <p style={{ margin: '14px 0 0' }}><b>{t('{n} of {m} inside your lab’s range.', { n: ranged.length, m: ranged.length })}</b></p>}
       {out.length > 0 && <div className="blood-out"><h3>{t('{n} of {m} outside your lab’s range', { n: out.length, m: ranged.length })}</h3>
         <div className="measures">{out.map((r) => <BloodLine key={r.id} row={r} test={test?.date} onOpen={() => setAbout(r)} />)}</div></div>}
       {groups.length > 0 && <div className="readings">{groups.map((g) => <button key={g.name} type="button" onClick={() => setGroup(g.name)}><b>{say(g.name)}</b>{g.inside < g.ranged ? <b className="out">{t('{n} outside', { n: g.ranged - g.inside })}</b> : <span className="sm">{g.ranged ? t('All in range') : t('{n} results', { n: g.rows.length })}</span>}</button>)}</div>}
       {said && <div className="body-shift"><b>{said}</b><span className="sm muted">{t('Compared with the test before. Small changes count as the same.')}</span></div>}
-      {main.length > 0 && <div className="measures">{groups.length > 0 && <h3 className="blood-group">{t('Main results')}</h3>}
-        {main.map((r) => <BloodLine key={r.id} row={r} test={test?.date} onOpen={() => setAbout(r)} />)}</div>}
+      </div>{main.length > 0 && <div className="measures">{groups.length > 0 && <h3 className="blood-group">{t('Main results')}</h3>}
+        {main.map((r) => <BloodLine key={r.id} row={r} test={test?.date} onOpen={() => setAbout(r)} />)}</div>}</div>
       {test && !ranged.length && <p className="sm muted" style={{ margin: '10px 0 0' }}>{t('Upload the PDF again to see your lab’s ranges here.')}</p>}
       <AddResult onFiles={(list) => { setFiles(list); setPopup('add'); }} onType={() => setPopup('add')} />
       {group && <BloodGroupPopup name={group} rows={rows.filter((r) => r.group === group)} test={test?.date} onOpen={setAbout} onClose={() => setGroup(null)} />}

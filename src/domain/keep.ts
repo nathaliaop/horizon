@@ -38,13 +38,13 @@ const losing = (s: HorizonState): HorizonState => {
   const { keep: _, ...profile } = s.profile;
   return { ...s, profile };
 };
-/** The 7-day average is at the goal, and she has not said yet that she wants to stay there. */
+/** The 7-day average is at the goal, and they have not said yet that they want to stay there. */
 export const canKeep = (s: HorizonState): boolean => {
   const { startKg, goalKg, keep } = s.profile;
   const last = trend(weighIns(s)).at(-1);
   return !keep && goalKg > 0 && !!last && startKg > goalKg && last.avg <= goalKg;
 };
-/** Changes no number: calories only move when she says so. */
+/** Changes no number: calories only move when they say so. */
 export const startKeep: Action = (s, { today }) => (canKeep(s) ? { ...s, profile: { ...s.profile, keep: { since: today, kcal: s.targets.kcal } } } : s);
 /** A goal under the weight of now means losing again. */
 export const newGoal = (s: HorizonState): HorizonState => {

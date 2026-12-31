@@ -7,7 +7,7 @@ import { run } from '@/state/store';
 import { ActivityPicture } from '@/ui/art/people';
 import { Btn, Card, Popup, Seg, StepTile } from '@/ui/kit';
 
-/** She says what she played; the game itself says how hard that is. Rope with the usual pauses is steady cardio, so it counts as zone 2. */
+/** They say what they played; the game itself says how hard that is. Rope with the usual pauses is steady cardio, so it counts as zone 2. */
 export const PlayPopup = ({ game, onClose }: { game: Play; onClose: () => void }) => {
   const [minutes, setMinutes] = useState(25);
   const [name, setName] = useState('');

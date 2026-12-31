@@ -68,6 +68,24 @@ test('on a computer Body shows both methods and the four sides, and a name in th
   await names.nth(1).click();
   await expect(lines).toHaveCount(all);
 });
+test('on a computer the two methods stand side by side, with the blood test under both and no card alone', async ({ page, app }) => {
+  await app.open('body', new URL('http://localhost:4181/').href);
+  const card = async (name: string) => (await page.locator('main .card').filter({ has: page.getByRole('heading', { name, exact: true }) }).first().boundingBox())!;
+  const [folds, scale, blood] = [await card(app.say('Skinfold')), await card(app.say('BIA')), await card(app.t('Blood test'))];
+  expect(scale.y).toBeCloseTo(folds.y, 0);
+  expect(blood.y).toBeGreaterThan(folds.y + folds.height);
+  expect(blood.width).toBeGreaterThan(folds.width * 2);
+});
+test('a page longer than the window has an arrow until it is scrolled, and one that fits has none', async ({ page, app }) => {
+  const more = page.getByRole('button', { name: app.t('More below') });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await app.open('body', new URL('http://localhost:4181/').href);
+  await more.click();
+  await expect(more).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await app.open('today', new URL('http://localhost:4181/').href);
+  await expect(more).toHaveCount(0);
+});
 test('on a computer the dark look reads well too', async ({ page, app }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   for (const route of ROUTES) {

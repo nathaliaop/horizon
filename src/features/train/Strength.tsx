@@ -17,7 +17,7 @@ import { ExercisePopup } from './ExercisePopup';
 import { SessionTimePopup } from './SessionTimePopup';
 import { restTimer } from './rest';
 
-/** The real time of day, so she knows how late it is without leaving the page. */
+/** The real time of day, so they know how late it is without leaving the page. */
 const WallClock = () => {
   const now = useClock();
   const minute = now.getMinutes() * 6;

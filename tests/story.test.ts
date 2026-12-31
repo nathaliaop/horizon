@@ -46,7 +46,7 @@ describe('the story', () => {
     expect(journeyOf(twin, tomorrow).skills[skill].steps).toBe(1);
   });
   test('a flame rolls only the white die again, once, on the same day', () => {
-    // A day with nothing, then one back on her feet.
+    // A day with nothing, then one back on their feet.
     const fell = { ...start(), startedOn: addDays(D0, -3) };
     const up = run(fell, addDays(D0, -2), act.addWater(3000), act.toggleCare('morning'), act.toggleCare('evening'), act.setMove('plank', [true, true]), act.setMove('hip', [true, true]));
     const s = run(up, D0, act.chooseInStory('first-night', 'truth', LOW));

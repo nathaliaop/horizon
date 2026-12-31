@@ -67,7 +67,7 @@ const RunCard = ({ view: { slot, log }, next, onLog, onSpeeds }: { view: SlotVie
     </Card>
   );
 };
-/** Saturday: any game that moves her. It asks nothing, so it is never late and never missing. */
+/** Saturday: any game that moves them. It asks nothing, so it is never late and never missing. */
 const PlayCard = ({ log, onLog }: { log: ReturnType<typeof weekView>['play']; onLog: (game: Play) => void }) => {
   const { today } = useHorizon();
   const day = weekday(today) === 5 ? t('Today') : say('Sat');

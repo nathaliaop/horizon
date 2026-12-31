@@ -37,7 +37,7 @@ export const Stability = ({ only }: { only?: Part }) => {
   const at = dates.indexOf(today);
   const plan = morningPlan(state, today);
   const lists: Record<Part, readonly Mobility[]> = { morning: movesFor(at, plan.moves), after: STRETCHES };
-  // One move at a time, starting where she left off.
+  // One move at a time, starting where they left off.
   const undone = (m: Mobility) => moveSets(day, m.id).includes(false);
   const [part, setPart] = useState<Part>(() => only ?? partNow(state, day, today, hold.tag));
   const moves = lists[part];

@@ -7,7 +7,7 @@ const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1
 const at = ([x, y]: P) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 const FULL = `M${at(WAY[0])}C${at(WAY[1])} ${at(WAY[2])} ${at(WAY[3])}`;
 
-/** Progress to the goal weight as a climb: the path is lit up to where she is. */
+/** Progress to the goal weight as a climb: the path is lit up to where they are. */
 export const Slope = ({ share }: { share: number }) => {
   const [a, b, c, d] = WAY;
   const [ab, bc, cd] = [mix(a, b, share), mix(b, c, share), mix(c, d, share)];

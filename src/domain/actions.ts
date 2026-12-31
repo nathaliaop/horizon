@@ -209,7 +209,7 @@ export const closeOldDays: Action = (s, { today, now }) => {
 export const setHero = (hero: Hero): Action => (s) => ({ ...s, story: { ...s.story, hero: { ...hero, ...(s.story.hero && { keepsake: s.story.hero.keepsake, good: s.story.hero.good }) } } });
 /** `chance` comes from the screen: the dice are the only thing the rules cannot know. */
 export const chooseInStory = (event: Id, choice: Id, chances: readonly [number, number]): Action => (s, { today }) => ({ ...s, story: playEvent(s.story, event, choice, chances, journeyOf(s, today).skills, heartsOn(s, today).hearts, today) });
-/** A flame rolls the white die of the last failed roll again, or she takes it as it is. */
+/** A flame rolls the white die of the last failed roll again, or they take it as it is. */
 export const answerRoll = (again: number | null): Action => (s, { today }) => {
   if (!savable(s.story, flamesAt(flameLog(s, today), today), today)) return s;
   return { ...s, story: again === null ? takeRoll(s.story) : rollAgain(s.story, again) };

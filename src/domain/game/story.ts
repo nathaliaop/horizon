@@ -32,7 +32,7 @@ export interface StoryEvent {
   teaser: string;
   /** First line, by how the event before ended: `choice-win` or `choice-lose`. */
   echo?: Record<string, string>;
-  /** A line from the one she sat with on the last quiet night. */
+  /** A line from the one they sat with on the last quiet night. */
   love?: Partial<Record<MateId, string>>;
   /** A line for whatever the player carries. */
   keep?: Record<Keepsake, string>;
@@ -50,14 +50,14 @@ export const ACTIVE_DAYS = 5;
 
 /** Two dice, as in Ordem Paranormal II: today's shape and the skill. Older saves have a single die and a bonus. */
 export interface Roll { die: Die; face: number; need: number; day?: { die: Die; face: number }; bonus?: number; /** What the white die said before a flame rolled it again. */ first?: number }
-export interface StoryPick { event: Id; choice: Id; on: DateKey; roll?: Roll; /** A failed roll she took as it was. */ kept?: true }
+export interface StoryPick { event: Id; choice: Id; on: DateKey; roll?: Roll; /** A failed roll they took as it was. */ kept?: true }
 /** What was chosen and rolled. Unlike the climb this is stored, because dice cannot be replayed. */
 export interface StoryState {
   hero: Hero | null;
   picks: StoryPick[];
   /** Demo only: the next event does not wait for its week. */
   early?: boolean;
-  /** How many events had opened when she last looked at Summit. */
+  /** How many events had opened when they last looked at Summit. */
   noticed?: number;
 }
 export const FRESH_STORY: StoryState = { hero: null, picks: [] };
@@ -74,7 +74,7 @@ export const endingOf = (p: StoryPick): Ending | undefined => { const c = choice
 export const carried = (s: StoryState): boolean => { const last = s.picks.filter((p) => p.roll).at(-1); return !!last?.roll && (!won(last) || critical(last.roll)); };
 /** The white die: a d4 with one heart or none, then one size for each heart more. */
 export const dieFor = (hearts: number): Die => stepUp('d4', Math.max(0, hearts - 1));
-/** What a choice rolls: the die of her hearts and the skill's own. */
+/** What a choice rolls: the die of their hearts and the skill's own. */
 export const diceFor = (s: StoryState, skill: SkillId, skills: SkillMap, hearts: number): { day: Die; skill: Die } => ({
   day: dieFor(hearts),
   skill: stepUp(dieOf(skills[skill]), (carried(s) ? 1 : 0) + (s.hero?.good === skill ? 1 : 0)),
@@ -111,7 +111,7 @@ export interface StoryView {
   days: number;
 }
 /**
- * How many events her days have opened so far. The first is there from the start; each other one takes a week with
+ * How many events their days have opened so far. The first is there from the start; each other one takes a week with
  * enough active days since the one before opened, played or not. So nothing is lost: they wait and pile up.
  */
 const openedBy = (started: DateKey, journey: Pick<Journey, 'days'>, today: DateKey) => {
@@ -134,7 +134,7 @@ export const storyView = (s: Pick<HorizonState, 'story' | 'startedOn'>, journey:
   const waiting = Math.max(s.story.early && next ? 1 : 0, opened - s.story.picks.length);
   return { ready: waiting > 0 ? next : null, coming: waiting > 0 ? null : next, waiting, active, days };
 };
-/** An event opened since she last looked at Summit. */
+/** An event opened since they last looked at Summit. */
 export const storyNews = (s: Pick<HorizonState, 'story'>, view: StoryView): boolean => view.waiting > 0 && s.story.picks.length + view.waiting > (s.story.noticed ?? 0);
 /** The words of an event, with what it remembers. */
 export const wordsOf = (e: StoryEvent, s: StoryState): string[] => {

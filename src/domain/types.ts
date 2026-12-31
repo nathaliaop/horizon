@@ -93,7 +93,7 @@ export interface LiftSession {
   cardio: Partial<Record<CardioKey, Stopwatch>>;
 }
 
-/** Light is play that never got her warm: minutes, but no training zone. */
+/** Light is play that never got them warm: minutes, but no training zone. */
 export type Zone = 'Z2' | 'VO2' | 'Light';
 export type Play = 'Ring Fit' | 'Beat Saber' | 'Wii Sports' | 'Rope';
 export type Activity = 'Walk / Jog' | 'Brisk walk' | 'Incline walk' | 'Elliptical' | 'Bike' | 'Stairs' | 'Run' | Play;
@@ -115,7 +115,7 @@ export interface CardioLog {
   bpm?: number;
   /** Slot of the weekly plan this session fills, with the plan week it belonged to. */
   plan?: { slot: Id; week: number };
-  /** The watch's own number for this workout, and whether she wrote it down as well. */
+  /** The watch's own number for this workout, and whether they wrote it down as well. */
   watch?: Id;
   typed?: boolean;
 }
@@ -201,7 +201,7 @@ export interface Profile {
   age?: number;
   startKg: number;
   goalKg: number;
-  /** Kilos to lose in a month, the pace she chose. */
+  /** Kilos to lose in a month, the pace they chose. */
   paceKg: number;
   /** Set while the weight is to be kept, not lost: since when, the calories from before, and the day they last went up. */
   keep?: { since: DateKey; kcal: number; stepOn?: DateKey };
@@ -227,7 +227,7 @@ export interface Settings {
 
 /** The whole save file. The game is never stored: it is computed from this. */
 export type RunOn = Surface | 'Stairs' | 'Bike';
-export interface LiveRun { on: DateKey; slot: Id; week: number; watch: Stopwatch; /** Seconds of the plan she moved past without doing them. */ skipped?: number; /** Kilometres of the plan inside those seconds. */ skippedKm?: number }
+export interface LiveRun { on: DateKey; slot: Id; week: number; watch: Stopwatch; /** Seconds of the plan they moved past without doing them. */ skipped?: number; /** Kilometres of the plan inside those seconds. */ skippedKm?: number }
 export interface GymNote { video?: string; setup?: Record<string, string> }
 export interface HorizonState {
   version: 1;
@@ -244,9 +244,9 @@ export interface HorizonState {
   /** 0 rests as long as the plan says for each exercise. */
   restSec: 0 | 60 | 90 | 180;
   autoRest: boolean;
-  /** Cardio routines with numbers of her own. */
+  /** Cardio routines with numbers of their own. */
   cardioPlans: Partial<Record<CardioId, CardioPlan>>;
-  /** Her own notes per exercise: a video, and where she sets each part of the machine. */
+  /** Their own notes per exercise: a video, and where they set each part of the machine. */
   gym: Record<Id, GymNote>;
   /** The run being followed right now. */
   live: LiveRun | null;
@@ -256,15 +256,15 @@ export interface HorizonState {
   stepsSince: DateKey;
   /** Which round of defaults the save has already met. */
   edition: number;
-  /** Watch workouts already dealt with, so one she removed stays removed. */
+  /** Watch workouts already dealt with, so one they removed stays removed. */
   seen: Id[];
   /** Taps on the watch already written down. */
   heard?: Id[];
-  /** The day of the race, once she knows it. Without it the app uses the expected one. */
+  /** The day of the race, once they know it. Without it the app uses the expected one. */
   raceOn?: DateKey;
   /** Oldest first. */
   bloods: BloodTest[];
-  /** The climbing story: who she is in it, and every choice made. */
+  /** The climbing story: who they are in it, and every choice made. */
   story: StoryState;
   settings: Settings;
   /** Last day whose overnight recap was shown. */

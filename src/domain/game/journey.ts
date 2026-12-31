@@ -56,7 +56,7 @@ const makeRegion = (index: number, openedOn: DateKey | null): LiveRegion => {
 const progressOf = (s: LiveStop) => Math.min(s.target, s.def.span === 'week' ? s.best : s.total);
 
 /**
- * Replays every logged day in order and returns where she stands.
+ * Replays every logged day in order and returns where they stand.
  * Pure, so an undone tap always takes back exactly what it gave, and nothing can be counted twice.
  */
 export const journeyOf = (s: HorizonState, today: DateKey, now = 0): Journey => {
@@ -95,7 +95,7 @@ export const journeyOf = (s: HorizonState, today: DateKey, now = 0): Journey => 
       }
     };
 
-    // The hearts she woke up with lift what trains the body today, and the flames everything else. A roll never changes them for its own day.
+    // The hearts they woke up with lift what trains the body today, and the flames everything else. A roll never changes them for its own day.
     const strong = heartsOn(s, date, true).hearts >= HEARTS_BUFF;
     const clear = flamesAt(flames, date, true) >= FLAMES_BUFF;
     const buffOf = (id: SkillId) => ((skillOf(id).pillar === 'Body' ? strong : clear) ? BUFF : 0);

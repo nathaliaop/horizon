@@ -41,7 +41,7 @@ const Dice = ({ pick, rolling }: { pick: StoryPick; rolling: boolean }) => {
   const { roll } = pick;
   return roll ? <div className="turn t-night"><div className="row">{roll.day && <DieArt key={roll.first ?? 'day'} says={String(roll.day.face)} size={50} pale roll={rolling} />}<DieArt says={String(roll.face)} size={50} roll={rolling && roll.first === undefined} /><span className="grow"><b>{critical(roll) ? t('Critical! Two {n}s', { n: roll.face }) : t('You rolled {n}', { n: totalOf(roll) })}</b><span className="sm" style={{ display: 'block' }}>{won(pick) ? t('You needed {n}. It works!', { n: roll.need }) : t('You needed {n}', { n: roll.need })}</span></span></div></div> : null;
 };
-/** A roll that failed, while a flame can still change it. How it ends stays unsaid until she picks. */
+/** A roll that failed, while a flame can still change it. How it ends stays unsaid until they pick. */
 const Saving = ({ pick, flames, rolling, onAgain }: { pick: StoryPick; flames: number; rolling: boolean; onAgain: () => void }) => {
   const { state } = useHorizon();
   return (
@@ -97,7 +97,7 @@ export const StoryCard = () => {
   const last = story.picks.at(-1);
   const flames = flamesAt(flameLog(state, today), today);
   const saving = savable(story, flames, today);
-  /** The ending just played stays up until she asks for the next one, even when it is already waiting. */
+  /** The ending just played stays up until they ask for the next one, even when it is already waiting. */
   const ending = !!saving || (!!last && rolled === last.event);
   const now = ending ? null : v.ready;
   const shown = now ?? (last && eventOf(last.event));

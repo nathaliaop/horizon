@@ -26,7 +26,7 @@ export const Trend = ({ method }: { method: Method }) => {
   const points = trend(weighIns(state));
   const goal = state.profile.goalKg;
   const list = assessmentsOf(state, method);
-  const { aim, ...parts } = goalsFrom(list[0], goal);
+  const { aim, fat } = goalsFrom(list[0], goal);
   const from = addDays(today, -RANGES[range]);
   const measured = (of: Measured): ChartPoint[] => { const m = MEASURES[of]; return list.map((d) => ({ date: d.date, raw: m.delta(d), line: m.delta(d), say: [`${num(m.main(d), 1)}${m.unit}`, m.also(d)].filter(Boolean).join(' · ') })); };
   const weights: ChartPoint[] = points.map((p) => ({ date: p.date, raw: p.kg, line: p.avg, say: `${num(p.kg, 1)} kg` }));
@@ -39,15 +39,15 @@ export const Trend = ({ method }: { method: Method }) => {
   const line = chart === 'All' ? [] : chart === 'Weight' ? weights : chart === 'bmi' ? bmis : measured(chart);
   const seen = inRange(line);
   const metre = state.profile.heightCm / 100;
-  const goals = { Weight: goal || undefined, fat: aim?.fatPct, lean: aim?.leanKg, bmi: goal && metre ? Math.round((goal / metre ** 2) * 10) / 10 : undefined };
-  const both = { Weight: goal ? `${num(goal, 1)} kg` : '', bmi: goals.bmi ? num(goals.bmi, 1) : '', ...parts };
+  const goals = { Weight: goal || undefined, fat: aim?.fatPct, lean: undefined, bmi: goal && metre ? Math.round((goal / metre ** 2) * 10) / 10 : undefined };
+  const both = { Weight: goal ? `${num(goal, 1)} kg` : '', bmi: goals.bmi ? num(goals.bmi, 1) : '', fat, lean: '' };
   const show = (x: Shown) => { setChart(x); setPicked(null); };
   const aims = chart === 'All' ? undefined : goals[chart];
   const legend = chart === 'All' ? t('Kilos up or down since the first day shown, and points for BMI. Touch the chart to read a day.') : chart === 'Weight' ? t('Line: 7-day average. Dots: each weigh-in.')
     : chart === 'bmi' ? t('Line: 7-day average. Dots: each weigh-in. BMI cannot tell muscle from fat.') : t(method === 'Skinfold' ? 'Each dot is a skinfold assessment.' : 'Each dot is a BIA assessment.');
   const empty = chart === 'bmi' && !metre ? t('Your height, in Settings, gives your BMI.') : line.length ? t('Nothing in this range yet.') : m ? t('Your first assessment starts the line.') : t('Your first weigh-in starts the line.');
   const ends = chart === 'All' ? series.flatMap((x) => x.points.map((p) => p.date)).sort() : seen.map((p) => p.date);
-  /** For the measure shown, or all four: what each thing was on the day under her finger, or is now. */
+  /** For the measure shown, or all four: what each thing was on the day under their finger, or is now. */
   const rows = (['Weight', 'fat', 'lean', 'bmi'] as const).map((of) => {
     const all = of === 'Weight' ? weights : of === 'bmi' ? bmis : measured(of);
     const upTo = picked ? all.filter((p) => p.date <= picked) : all;

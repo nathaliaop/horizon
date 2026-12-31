@@ -2,7 +2,7 @@ import { RUN_PLAN } from './catalog/running';
 import { addDays, daysBetween, weekday, type DateKey } from './dates';
 import type { HorizonState } from './types';
 
-/** The race, 18 km. Hers is run on the first Sunday of December until the organisers say otherwise. */
+/** The race, 18 km. The owner's is run on the first Sunday of December until the organisers say otherwise. */
 export const expectedRace = (today: DateKey): DateKey => {
   const inYear = (y: number) => { const first = `${y}-12-01`; return addDays(first, 6 - weekday(first)); };
   const year = Number(today.slice(0, 4));

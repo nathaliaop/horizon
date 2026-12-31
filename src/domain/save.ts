@@ -37,13 +37,13 @@ export const readSave = (raw: unknown, today: DateKey): HorizonState | null => {
     bloods: Array.isArray(save.bloods) ? save.bloods : [],
     days: {},
   };
-  // The sleep goal began as 7h30, became 8h, and is now the 7h adults need at least. A goal she picked herself stays.
+  // The sleep goal began as 7h30, became 8h, and is now the 7h adults need at least. A goal they picked themselves stays.
   if ((raw.edition === undefined && s.targets.sleepMin === 450) || ((raw.edition === undefined || s.edition < 9) && s.targets.sleepMin === 480)) s.targets.sleepMin = base.targets.sleepMin;
   if (s.edition < 3 || raw.edition === undefined) {
     s.split = oneHalf(String(raw.split));
     if (s.restSec === 90) s.restSec = 0;
   }
-  // The step goal began at 8,000 and now climbs there. One she picked herself stays.
+  // The step goal began at 8,000 and now climbs there. One they picked themselves stays.
   if ((raw.edition === undefined || s.edition < 8) && s.targets.steps === 8000) s.targets.steps = base.targets.steps;
   // For two days the calorie goal could follow the training by itself.
   const { kcalByTraining: _, ...settings } = s.settings as HorizonState['settings'] & { kcalByTraining?: boolean };

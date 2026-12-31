@@ -17,7 +17,7 @@ const sick = (s: HorizonState, d: DateKey) => !!s.days[d]?.notes.includes('Sick'
 export interface Hearts { hearts: number; /** Of the last seven finished days, those that reached the step goal. */ stepDays: number; days: number; /** Rolls that failed in the last seven days. */ failed: number }
 /**
  * Vitality. One heart for each of the last seven finished days that reached the step goal, and one less for each roll that
- * failed in that time. Days marked Sick are skipped, and older ones take their place. `morning` leaves out what she rolled today.
+ * failed in that time. Days marked Sick are skipped, and older ones take their place. `morning` leaves out what they rolled today.
  */
 export const heartsOn = (s: HorizonState, date: DateKey, morning = false): Hearts => {
   const week = Array.from({ length: 21 }, (_, i) => addDays(date, -1 - i)).filter((d) => d >= s.startedOn && !sick(s, d)).slice(0, 7);
@@ -74,7 +74,7 @@ export const flameLog = (s: HorizonState, today: DateKey): FlameMove[] => {
   }
   return log;
 };
-/** How many she holds. `morning` leaves out the ones spent today. */
+/** How many they hold. `morning` leaves out the ones spent today. */
 export const flamesAt = (log: readonly FlameMove[], date: DateKey, morning = false): number =>
   log.reduce((n, m) => (m.date > date || (morning && m.why === 'spent' && m.date === date) ? n : n + (m.why === 'spent' ? -1 : 1)), 0);
 

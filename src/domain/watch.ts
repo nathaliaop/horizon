@@ -20,7 +20,7 @@ const KINDS: Partial<Record<WatchKind, { activity: Activity; title: string; surf
 const MIN = 60_000;
 const minutes = (x: WatchSleep) => Math.round((x.end - x.start) / MIN);
 const dayAt = (ms: number): DateKey => toKey(new Date(ms));
-/** The same workout, written down twice: once by her and once by the watch. */
+/** The same workout, written down twice: once by them and once by the watch. */
 const same = (a: number, b: number) => Math.abs(a - b) <= Math.max(8, Math.max(a, b) * 0.3);
 
 /** One night per morning. Pieces less than an hour apart are one night, and a nap is not a night. */
@@ -59,7 +59,7 @@ const asLog = (s: HorizonState, w: WatchWorkout, date: DateKey): CardioLog | nul
     minutes: minutes(w), effort, ...extras(w), ...(open ? { plan: { slot: open.id, week: s.run.week } } : {}),
   };
 };
-/** Cardio she already timed on a machine after lifting. */
+/** Cardio they already timed on a machine after lifting. */
 const onMachine = (d: DayLog, length: number) => Object.values(d.lifts).some((x) => Object.values(x.cardio).some((c) => c.bankedMs > 0 && same(c.bankedMs / MIN, length)));
 
 /** Fills in what the watch knows. Anything typed by hand always wins, and nothing comes in twice. */
@@ -103,7 +103,7 @@ export const takeWatch = (data: WatchData): Action => (before, { today }) => {
   }
   return s === before && seen.size === before.seen.length ? before : { ...s, seen: [...seen].slice(-300) };
 };
-/** Typing a session the watch already brought keeps one entry: her words, with the watch's numbers where she left a gap. */
+/** Typing a session the watch already brought keeps one entry: their words, with the watch's numbers where they left a gap. */
 export const joinWatch = (list: readonly CardioLog[], typed: CardioLog): CardioLog[] => {
   const twin = list.find((c) => c.watch && !c.typed && same(c.minutes, typed.minutes));
   if (!twin) return [...list, typed];

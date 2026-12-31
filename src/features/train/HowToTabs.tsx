@@ -11,7 +11,7 @@ import { Icon } from '@/ui/icons';
 import { Btn, Card, Num } from '@/ui/kit';
 
 interface Move { id: Id; name: string }
-/** A ready video, or one of her choice. YouTube plays right here, anything else opens in its own tab. */
+/** A ready video, or one of their choice. YouTube plays right here, anything else opens in its own tab. */
 const Video = ({ ex }: { ex: Move }) => {
   const { state } = useHorizon();
   const own = state.gym[ex.id]?.video;
@@ -58,7 +58,7 @@ export const HowToTab = ({ ex, how, art }: { ex: Move; how: HowTo; art?: ReactNo
     <Video ex={ex} />
   </>
 );
-/** Only her own numbers. What each part should feel like is under How to. */
+/** Only their own numbers. What each part should feel like is under How to. */
 export const SetupTab = ({ ex, how }: { ex: Exercise; how: HowTo }) => {
   const { state } = useHorizon();
   const mine = state.gym[ex.id]?.setup ?? {};

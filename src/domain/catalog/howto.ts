@@ -8,7 +8,7 @@ export interface HowTo {
   view: 'front' | 'back';
   main: readonly Muscle[];
   also: readonly Muscle[];
-  /** In order: get in place, move, come back. The second one is repeated while she rests. */
+  /** In order: get in place, move, come back. The second one is repeated while they rest. */
   cues: readonly [string, string, string];
   /** What often goes wrong, and what to do about it. */
   fix: readonly [string, string];
@@ -16,7 +16,7 @@ export interface HowTo {
   setup: readonly Part[];
 }
 
-/** A short demonstration for each move, checked to be the right one. Hers replaces it when she pastes a link. */
+/** A short demonstration for each move, checked to be the right one. Theirs replaces it when they paste a link. */
 export const VIDEOS: Readonly<Record<Id, { id: string; by: string }>> = {
   u1a: { id: 'b_r_LW4HEcM', by: 'Andrew Kwong' },
   u1b: { id: 'a9vQ_hwIksU', by: 'Andrew Kwong' },
@@ -167,7 +167,7 @@ export const youtubeId = (link: string): string | null => {
     return id && /^[\w-]{6,20}$/.test(id) ? id : null;
   } catch { return null; }
 };
-/** What she pasted as a web address, or null. Only http and https get through. */
+/** What they pasted as a web address, or null. Only http and https get through. */
 export const webLink = (text: string): string | null => {
   const raw = text.trim();
   if (!raw || /\s/.test(raw)) return null;
@@ -176,5 +176,5 @@ export const webLink = (text: string): string | null => {
     return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null;
   } catch { return null; }
 };
-/** The parts of the machine she sets with a number of her own. */
+/** The parts of the machine they set with a number of their own. */
 export const adjustable = (how: HowTo) => how.setup.filter((p) => p.mine);

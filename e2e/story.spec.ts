@@ -15,7 +15,7 @@ test('from the climber to a failed roll, the bigger die and the next event', asy
   await app.tap(app.t('Start the story'));
   await app.looksRight('first event');
   await page.getByRole('button', { name: new RegExp(app.say('Tell them the truth')) }).click();
-  // The failed roll waits for her answer, also after closing the app.
+  // The failed roll waits for their answer, also after closing the app.
   await expect(card).toContainText(app.t('It failed. A flame rolls the white die again, and the new number stays.'));
   await app.looksRight('a flame can save it');
   await app.tap(app.t('Accept, lose 1 heart'));

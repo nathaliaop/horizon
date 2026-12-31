@@ -63,7 +63,7 @@ const LONG_SLOTS = PLAN_SLOTS.map((x): PlanSlot => (x.id === 'day3' ? { ...x, we
 export const slotsFor = (week: number): readonly PlanSlot[] => (week > FIVE_K_WEEKS ? LONG_SLOTS : PLAN_SLOTS);
 /** The week as that one session sees it: from week 13 the last run is longer than the others. */
 export const weekFor = (week: PlanWeek, slot: Pick<PlanSlot, 'id'>): PlanWeek => (slot.id === 'day3' && week.long ? { ...week, ...week.long } : week);
-/** Saturday night: a game that moves her. It is never missed, and never part of the count. */
+/** Saturday night: a game that moves them. It is never missed, and never part of the count. */
 export const PLAYS: readonly Play[] = ['Ring Fit', 'Beat Saber', 'Wii Sports', 'Rope'];
 export const isPlay = (a: Activity): a is Play => (PLAYS as readonly Activity[]).includes(a);
 export const Z2_WEEKLY_MIN = 90;

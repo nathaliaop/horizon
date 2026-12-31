@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/** One countdown at a time. It lives outside the screens, so it keeps going when she looks elsewhere. `over` stays up from the end until the next start or reset. */
+/** One countdown at a time. It lives outside the screens, so it keeps going when they look elsewhere. `over` stays up from the end until the next start or reset. */
 export interface Countdown { total: number; left: number; running: boolean; over: boolean; /** What is being timed. */ tag: string }
 const make = (onEnd: () => void) => {
   let value: Countdown = { total: 90, left: 90, running: false, over: false, tag: '' };

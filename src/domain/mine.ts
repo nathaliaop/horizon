@@ -3,14 +3,14 @@
  * where anyone could read it. `{n}` in the reasons is the goal weight.
  */
 export interface Mine {
-  /** The people of the story: the name written in it, and the one she reads. */
+  /** The people of the story: the name written in it, and the one they read. */
   names: Record<string, string>;
   /** What each part of the care list is made of. */
   care: Record<string, string>;
-  /** The race she trains for. A guest trains for one of their own. */
+  /** The race the owner trains for. A guest trains for one of their own. */
   race: string;
   why: { title: string; lead: string; parts: { icon: string; name: string; text: string }[]; tip: { name: string; text: string } } | null;
-  /** Portuguese for all of the above, and for old names of hers. */
+  /** Portuguese for all of the above, and for old names of theirs. */
   words: Record<string, string>;
 }
 const NOBODY: Mine = { names: {}, care: {}, race: '', why: null, words: {} };
@@ -24,5 +24,5 @@ export const setMine = (raw: unknown): void => {
   people = names.length ? new RegExp(`\\b(${names.join('|')})\\b`, 'g') : null;
 };
 export const getMine = (): Mine => mine;
-/** Puts her names in a line of the story. */
+/** Puts their names in a line of the story. */
 export const withNames = (text: string): string => (people ? text.replace(people, (name) => mine.names[name] ?? name) : text);

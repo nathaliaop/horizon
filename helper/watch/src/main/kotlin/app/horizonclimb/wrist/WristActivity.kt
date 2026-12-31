@@ -179,7 +179,7 @@ private fun Pages(diary: Diary, rest: Rest, run: Run, dim: Boolean, tick: Int) {
     val now = resting
     val date = LocalDate.now()
     var last by remember(date) { mutableStateOf<LiftSet?>(null) }
-    // Kept out here, because the sets leave the screen while she rests.
+    // Kept out here, because the sets leave the screen while they rest.
     val lifting = remember(date) { Lifting() }
     // A dimmed screen shows only what is running.
     if (dim && now != null) return Resting(now, rest, true, tick)
@@ -195,7 +195,7 @@ private fun Pages(diary: Diary, rest: Rest, run: Run, dim: Boolean, tick: Int) {
                 else -> Meds(day, diary, dim)
             }
         }
-        // The dots only show while she goes from one page to another.
+        // The dots only show while they go from one page to another.
         var moving by remember { mutableStateOf(true) }
         LaunchedEffect(pages.isScrollInProgress) { if (pages.isScrollInProgress) moving = true else { delay(900); moving = false } }
         val dots by animateFloatAsState(if (moving) 1f else 0f, label = "dots")

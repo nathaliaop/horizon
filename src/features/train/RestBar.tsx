@@ -5,7 +5,7 @@ import { Icon } from '@/ui/icons';
 import { Num } from '@/ui/kit';
 import { restTimer } from './rest';
 
-/** The rest countdown above the menu, on every screen, until the next set or until she closes it. */
+/** The rest countdown above the menu, on every screen, until the next set or until they close it. */
 export const RestBar = () => {
   const rest = restTimer.use();
   if (!rest.running && !rest.over) return null;

@@ -54,7 +54,7 @@ export const bodyGoal = (first: DatedAssessment | undefined, goalKg: number): { 
   const leanKg = Math.min(first.leanKg - LEAN_LOST * Math.max(0, first.weightKg - goalKg), goalKg * 0.97);
   return { leanKg, fatPct: (1 - leanKg / goalKg) * 100 };
 };
-/** When the goal comes at the pace she chose, however far that is. */
+/** When the goal comes at the pace they chose, however far that is. */
 export const plannedDate = (points: readonly TrendPoint[], goalKg: number, paceKg: number, today: DateKey): DateKey | null => {
   const last = points.at(-1);
   return goalKg <= 0 || !last || last.avg <= goalKg || paceKg <= 0 ? null : addDays(today, Math.round(((last.avg - goalKg) / paceKg) * MONTH_DAYS));

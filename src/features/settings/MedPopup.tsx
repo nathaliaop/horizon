@@ -9,7 +9,7 @@ import { Icon } from '@/ui/icons';
 import { Btn, Popup } from '@/ui/kit';
 import { TimePopup } from '@/ui/TimePopup';
 
-/** A new med, or one she already has. Its elixir and its skill come from the name. */
+/** A new med, or one they already have. Its elixir and its skill come from the name. */
 export const MedPopup = ({ med, onClose }: { med: Med | null; onClose: () => void }) => {
   const was = med ? say(med.name) : '';
   const [name, setName] = useState(was);

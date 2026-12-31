@@ -9,7 +9,7 @@ export const idealWater = (s: HorizonState): number | null => {
   const kg = weighIns(s).at(-1)?.kg;
   return kg ? Math.min(3000, Math.max(2000, Math.round((kg * 30) / STEP) * STEP)) : null;
 };
-/** Each new weight sets the water goal again, unless she picked one herself. */
+/** Each new weight sets the water goal again, unless they picked one themselves. */
 export const followWeight = (s: HorizonState, today: DateKey): HorizonState => {
   const waterMl = idealWater(s);
   if (!s.settings.waterByWeight || waterMl === null || waterMl === s.targets.waterMl) return s;
@@ -17,7 +17,7 @@ export const followWeight = (s: HorizonState, today: DateKey): HorizonState => {
   const day = s.days[today];
   return { ...s, targets, days: day ? { ...s.days, [today]: { ...day, targets } } : s.days };
 };
-/** A weight on its day. The first one ever is where she starts from. */
+/** A weight on its day. The first one ever is where they start from. */
 export const putWeight = (s: HorizonState, date: DateKey, weightKg: number, today: DateKey): HorizonState => followWeight({
   ...s,
   days: { ...s.days, [date]: { ...dayOf(s, date), weightKg } },

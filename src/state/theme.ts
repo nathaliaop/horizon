@@ -14,7 +14,7 @@ const watch = (w: () => void) => {
   seen.observe(document.documentElement, { attributeFilter: ['data-theme'] });
   return () => { query.removeEventListener('change', w); seen.disconnect(); };
 };
-/** Follows the device until she picks a side with the sun and moon button. */
+/** Follows the device until they pick a side with the sun and moon button. */
 export const useMode = (): [Mode, () => void] => {
   const host = useSyncExternalStore(watch, hostMode);
   const chosen = useHorizon().state.settings.theme;

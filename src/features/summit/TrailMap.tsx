@@ -26,7 +26,7 @@ const noteOf = (region: RegionState, after: RegionState | undefined): string | n
     : after && more > 0 ? t('{n} more to open {place}', { n: more, place: say(after.def.name) }) : after && !after.openedOn ? t('{place} opens on {date}', { place: say(after.def.name, 'road'), date: monthDay(after.opensOn) })
     : t('{n} of {m} goals done', { n: region.stamps, m: 5 });
 };
-/** The region as a folded paper map: a paved road up to what is done, dashes to what is left. The goal she touched is written at the top. */
+/** The region as a folded paper map: a paved road up to what is done, dashes to what is left. The goal they touched is written at the top. */
 const Sheet = ({ region, here }: { region: RegionState; /** Whether the climber walks on this one. */ here: boolean }) => {
   const { state } = useHorizon();
   const share = (s: RegionState['stops'][number]) => (s.stampedOn ? -1 : s.done / s.target);

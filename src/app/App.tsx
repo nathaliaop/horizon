@@ -33,6 +33,7 @@ import { Icon, type IconName } from '@/ui/icons';
 import { IconBtn } from '@/ui/kit';
 import { WholeSection } from '@/ui/Page';
 import { useWide } from '@/state/wide';
+import { MoreBelow } from '@/ui/MoreBelow';
 import { Ridge } from '@/ui/art/Ridge';
 
 /** Every screen, its paper colours, and the tab it belongs to. Add a screen here and nowhere else. */
@@ -114,6 +115,7 @@ function Inside() {
           </header>
           {Desk ? <Desk key={tab} /> : <View key={route} />}
         </div>
+        {wide && <MoreBelow />}
         <RestBar />
         <Rewards />
       </div>

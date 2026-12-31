@@ -14,7 +14,7 @@ function Swatches<T extends string>({ title, names, colours, value, onPick }: { 
       <button key={n} type="button" aria-label={`${title}, ${say(n, 'look').toLowerCase()}`} aria-pressed={n === value} onClick={() => onPick(n)}><i style={{ background: colours[n] }} /></button>))}</span></div>
   );
 }
-/** Who climbs. The keepsake and the one thing she is good at are picked once, when the story starts. */
+/** Who climbs. The keepsake and the one thing they are good at are picked once, when the story starts. */
 export const HeroPopup = ({ onDone, onClose, first }: { onDone: () => void; onClose: () => void; first: boolean }) => {
   const { state, journey } = useHorizon();
   const [hero, setDraft] = useState<Hero>(state.story.hero ?? FIRST_HERO);

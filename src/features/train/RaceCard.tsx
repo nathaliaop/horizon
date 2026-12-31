@@ -9,7 +9,7 @@ import { Flag, Ground } from '@/ui/art/shapes';
 import { DateField } from '@/ui/DateField';
 import { Btn, Card, Fact, Popup, Tile } from '@/ui/kit';
 
-/** Hers has a name and a place. Anyone else's is just the race they train for. */
+/** The owner's has a name and a place. Anyone else's is just the race they train for. */
 export const raceName = () => getMine().race || t('Your race');
 const RacePopup = ({ onClose }: { onClose: () => void }) => {
   const { state, today } = useHorizon();

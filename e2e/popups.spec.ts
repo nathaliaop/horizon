@@ -33,13 +33,13 @@ const POPUPS: Record<string, (app: App, page: Page) => Promise<void>> = {
   plan: async (app) => { await app.open('running'); await app.tap(app.t('The plan')); },
   'past runs': async (app) => { await app.open('running'); await app.tap(app.t('Past runs')); },
   weight: async (app) => { await app.open('body'); await app.tap(new RegExp(`^${app.t('Log weight')}`)); },
-  skinfold: async (app, page) => { await app.open('body'); await page.locator('main input[type=file]').first().setInputFiles(PICTURE); },
+  skinfold: async (app, page) => { await app.open('body'); await page.locator('.all summary').first().click(); await page.locator('main input[type=file]').first().setInputFiles(PICTURE); },
   bioimpedance: async (app, page) => { await app.open('body'); await page.locator('main input[type=file]').first().setInputFiles(PICTURE); await app.tap(app.say('BIA')); },
   ...Object.fromEntries(([
     ['nutrition', 'Left to eat'], ['nutrition', 'Protein'], ['nutrition', 'Added sugar|tile'],
     ['sheet', 'Vitality'], ['sheet', 'Determination'],
   ] as const).map(([route, label]) => [`${route} ${label}`, async (app: App) => { await app.open(route); await app.tile(app.t(label)); }])),
-  fold: async (app, page) => { await app.open('body'); await page.locator('.readings button').first().click(); },
+  fold: async (app, page) => { await app.open('body'); await page.locator('.all summary').first().click(); await page.locator('.readings button').first().click(); },
   goal: async (app, page) => { await app.open('body'); await page.locator('.to-goal').click(); },
   'new med': async (app) => { await app.open('setup'); await app.tap(app.t('+ Add med')); },
 };

@@ -28,7 +28,7 @@ export const ROUTINES: readonly [Routine, ...Routine[]] = [
   { id: 'stairs-steady', machine: 'Stairs', style: 'Steady', plan: steady(b(2, 2), b(10, 2.5), b(2, 1.5)) },
 ];
 export const routineOf = (id: string): Routine | undefined => ROUTINES.find((r) => r.id === id);
-/** Her own numbers when she changed them, the suggestion otherwise. */
+/** Their own numbers when they changed them, the suggestion otherwise. */
 export const planFor = (s: Pick<HorizonState, 'cardioPlans'>, r: Routine): CardioPlan => s.cardioPlans[r.id] ?? r.plan;
 
 export type StepKind = 'warm' | 'fast' | 'slow' | 'steady' | 'cool';

@@ -31,30 +31,30 @@ export const Composition = ({ method, onMethod }: { method: Method; onMethod?: (
   const upTo = list.slice(0, (list.findIndex((d) => d.date === report) + 1) || undefined);
   const a = upTo.at(-1);
   const earlier = a && upTo.findLast((d) => d.date < a.date);
-  const { aim, ...both } = goalsFrom(list[0], goal);
+  const { aim, fat } = goalsFrom(list[0], goal);
   const extra = readingsOf(upTo);
   return (
     <>
       <Card>
-        <h2 style={{ marginBottom: 10 }}>{onMethod ? t('Composition') : say(method)}</h2>
-        {onMethod && <Seg label={t('Method')} options={['Skinfold', 'BIA'] as const} value={method} onPick={(x) => { onMethod(x); setReport(null); }} />}
-        <div>
-        <div className="row" style={{ marginTop: 12 }}><span className="muted grow">{!a ? t('No assessment yet') : `${list.length > 1 ? '' : `${dateSeen(a.date, today)} · `}${method === 'Skinfold' ? t('7-site') : t('bioimpedance')}`}</span>
+        <div className="row method-head"><h2 className="grow">{onMethod ? t('Composition') : say(method)}</h2>
+          {a && list.length === 1 && <span className="muted">{dateSeen(a.date, today)}</span>}
           {a && <button type="button" className="icon-btn" aria-label={t('Edit assessment')} onClick={() => setPopup('edit')}><Icon name="pen" size={20} /></button>}
           {a && list.length > 1 && <Menu label={t('Assessment from')} options={list.map((d) => ({ value: d.date, label: dateSeen(d.date, today) })).reverse()} value={a.date} onPick={setReport} />}</div>
+        {onMethod && <Seg className="method" label={t('Method')} options={['Skinfold', 'BIA'] as const} value={method} onPick={(x) => { onMethod(x); setReport(null); }} />}
+        <div>
+        {!a && <p className="muted" style={{ marginTop: 10 }}>{t('No assessment yet')}</p>}
         {gone && <div className="line"><span className="grow"><span className="name">{t('Assessment removed')}</span><span className="sub">{`${dateSeen(gone.date, today)} · ${say(gone.method)}`}</span></span><Btn onClick={() => { const { date, fatKg: _fat, leanKg: _lean, ...kept } = gone; run(logAssessment(kept, date)); setGone(null); }}>{t('Undo')}</Btn></div>}
         {a && <>
           <BodyBar fatPct={a.fatPct} weightKg={a.fatKg + a.leanKg} muscleKg={a.muscleKg}>
-            {aim && <svg className="goal-flag" aria-hidden="true" width="20" height="70" viewBox="0 0 20 70" style={{ position: 'absolute', top: -24, left: `${aim.fatPct}%`, overflow: 'visible' }}><path d="M-1.5 0L17 8 1.5 15V70H-1.5Z" /></svg>}
+            {aim && <div className="goal-mark" aria-hidden="true" style={{ left: `${aim.fatPct}%` }}>{t('Goal')}</div>}
           </BodyBar>
           {earlier && <BodyShiftNote now={a} before={earlier} today={today} />}
           <div className="measures" style={{ marginTop: 8 }}>
-            <div className="line"><span className="grow"><b className="name">{t('Body fat')}</b>{both.fat && <span className="sm muted">{t('Goal {x}', { x: both.fat })}</span>}</span><b className="nowrap">{num(a.fatPct, 1)}% · {num(a.fatKg, 1)} kg</b></div>
-            <div className="line"><span className="grow"><b className="name">{t('Lean mass')}</b>{both.lean && <span className="sm muted">{t('Goal {x}', { x: both.lean })}</span>}</span><b className="nowrap">{num(100 - a.fatPct, 1)}% · {num(a.leanKg, 1)} kg</b></div>
+            <div className="line"><span className="grow"><b className="name">{t('Body fat')}</b>{fat && <span className="sm muted">{t('Goal for {n} kg: {x}', { n: loose(goal), x: fat })}</span>}</span><b className="nowrap">{num(a.fatPct, 1)}% · {num(a.fatKg, 1)} kg</b></div>
+            <div className="line"><span className="grow"><b className="name">{t('Lean mass')}</b></span><b className="nowrap">{num(100 - a.fatPct, 1)}% · {num(a.leanKg, 1)} kg</b></div>
             {a.muscleKg && <div className="line"><span className="grow"><b className="name">{t('Skeletal muscle')}</b><span className="sm muted">{t('Part of lean. The rest is organs, bones and fluids')}</span></span><b className="nowrap">{num((a.muscleKg / (a.fatKg + a.leanKg)) * 100, 1)}% · {num(a.muscleKg, 1)} kg</b></div>}
           </div>
-          {aim && <p className="sm muted">{t('Goals for {n} kg, if a quarter of the weight you lose is lean.', { n: loose(goal) })}</p>}
-          {extra.length > 0 && <div className="readings">{extra.map((r) => <button key={r.name} type="button" onClick={() => setReadingOf(r)}><span className="sm">{say(r.name, 'reading')}</span><b>{num(r.value, r.digits)}{r.unit}</b>{r.before !== undefined && <Change now={r.value} before={r.before} digits={r.digits} />}</button>)}</div>}</>}
+          {extra.length > 0 && <details className="all"><summary>{t('See all ({n})', { n: extra.length })}<Icon name="down" size={16} weight={3} /></summary><div className="readings">{extra.map((r) => <button key={r.name} type="button" onClick={() => setReadingOf(r)}><span className="sm">{say(r.name, 'reading')}</span><b>{num(r.value, r.digits)}{r.unit}</b>{r.before !== undefined && <Change now={r.value} before={r.before} digits={r.digits} />}</button>)}</div></details>}</>}
         </div>
         <AddResult onFiles={(list) => { setFiles(list); setPopup('assessment'); }} onType={() => setPopup('assessment')} />
       </Card>
