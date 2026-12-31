@@ -27,7 +27,7 @@ const send = async ({ version, data }: Saved): Promise<boolean> => {
   if (!data || version === await readMailed()) return false;
   if (!env('RESEND_API_KEY')) throw new Error('RESEND_API_KEY is missing');
   const day = dayHere();
-  await post({ subject: `horizon, backup ${day}`, ...mailOf(data, day, inPt(data)) }, [{ filename: `horizon-${day}.json`, content: Buffer.from(JSON.stringify(data)).toString('base64') }]);
+  await post({ subject: `horizon backup ${day}`, ...mailOf(data, day, inPt(data)) }, [{ filename: `horizon-${day}.json`, content: Buffer.from(JSON.stringify(data)).toString('base64') }]);
   await writeMailed(version);
   return true;
 };

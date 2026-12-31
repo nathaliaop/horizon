@@ -171,7 +171,7 @@ test('the AI answers with plain data and refuses strange pictures', async () => 
 });
 test('the clock of Vercel mails on Sundays only, to ADMIN_EMAIL only', async () => {
   const cron = (token: string) => backup.GET(req('GET', undefined, token));
-  const mails = () => calls.filter((c) => c.url.includes('resend') && String(c.init?.body).includes('horizon, backup'));
+  const mails = () => calls.filter((c) => c.url.includes('resend') && String(c.init?.body).includes('horizon backup'));
   row = { version: 3, data: good };
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2027-01-02T09:00:00Z'));
@@ -184,7 +184,7 @@ test('the clock of Vercel mails on Sundays only, to ADMIN_EMAIL only', async () 
   expect(mail.to).toEqual(['owner@example.com']);
   expect(JSON.parse(Buffer.from(mail.attachments[0].content, 'base64').toString())).toEqual(good);
   // Filters in a mailbox go by this subject.
-  expect(mail.subject).toBe('horizon, backup 2027-01-03');
+  expect(mail.subject).toBe('horizon backup 2027-01-03');
   expect(mail.html).toContain(`cid:${mail.attachments[1].content_id}`);
   // Nothing new since that email, so no other one, until something changes. One that failed goes out the next Sunday, even with nothing newer.
   const sunday = async (day: string) => { vi.setSystemTime(new Date(`${day}T09:40:00Z`)); const r = await cron('a'.repeat(32)); return [r.status, (await r.json()).sent]; };
@@ -221,7 +221,7 @@ test('each day keeps a copy when something changed, for 14 days, and the email d
   row.version = 4; copyStatus = 500; calls = [];
   expect(await morning('2027-04-11')).toBe(502);
   const subjects = () => calls.filter((c) => c.url.includes('resend')).map((c) => JSON.parse(String(c.init!.body)).subject);
-  expect(subjects()).toEqual(['horizon, backup 2027-04-11', 'horizon needs a look, Apr 11, 2027']);
+  expect(subjects()).toEqual(['horizon backup 2027-04-11', 'horizon needs a look, Apr 11, 2027']);
   copyStatus = 200; mailStatus = 500; row.version = 5;
   expect(await morning('2027-04-18')).toBe(502);
   expect(had()).toEqual([[3, '2027-04-05'], [5, '2027-04-18']]);
@@ -348,7 +348,7 @@ test('the backup email counts what the file holds and says no number about the b
   const days = { a: { sleep: {}, meals: { Lunch: [1], Dinner: [] }, weightKg: 71.3, cardio: [{}], lifts: { upper: { sets: { x: [{ done: false }] } } } }, b: { meals: { Lunch: [1], Snack: [1] }, lifts: { lower: { sets: { x: [{ done: false }, { done: true }] } } } } };
   expect(countsOf({ days })).toEqual({ days: 2, nights: 1, meals: 3, lifts: 1, cardio: 1, weights: 1 });
   expect([countsOf(null).days, countsOf({ days: { a: { meals: 3, lifts: null } } }).meals]).toEqual([0, 0]);
-  // A mailbox filter files the weekly email by `horizon, backup`. An alarm must not go the same way.
+  // A mailbox filter files the weekly email by `horizon backup`. An alarm must not go the same way.
   for (const pt of [false, true]) { const { subject, html, text } = alarmOf(['read', 'copy', 'mail'], '2027-01-04', pt); expect(subject).not.toMatch(/backup/i); expect(html).toContain('cid:horizon-icon'); expect(text.split('\n')).toHaveLength(6); }
   const [en, pt] = [mailOf({ days }, '2027-01-03', false), mailOf({ days }, '2027-01-03', true)];
   expect(en.html).toContain('Your backup is attached');
