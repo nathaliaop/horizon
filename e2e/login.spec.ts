@@ -69,6 +69,23 @@ test('a guest has the whole app, kept on this device, and finds the login in Set
   await app.tap(app.t('Continue with Google'));
   expect(new URL((await google).url()).searchParams.get('provider')).toBe('google');
 });
+test('Settings says when the server has not what is only for the owner, or cannot read it', async ({ page, app }) => {
+  await signedIn(page);
+  await server(page);
+  let mineIs = 'missing';
+  await page.route('**/api/save', async (route) => (route.request().method() === 'GET' ? route.fulfill({ json: { version: 0, data: null, mine: null, mineIs } }) : route.fallback()));
+  const name = app.t('Your own names and texts');
+  await app.open('setup', LOGIN);
+  await expect(page.getByText(app.t('The server has no {x}', { x: 'ADMIN_JSON' }))).toBeVisible();
+  mineIs = 'unreadable';
+  await page.reload();
+  await expect(page.getByText(app.t('The server cannot read {x}', { x: 'ADMIN_JSON' }))).toBeVisible();
+  await app.looksRight('settings without what is hers');
+  mineIs = 'ok';
+  await page.reload();
+  await expect(page.getByText(app.t('Backup by email'))).toBeVisible();
+  await expect(page.getByText(name)).toHaveCount(0);
+});
 test('another account stays outside and can go on as a guest, and an error leaves the address', async ({ page, app }) => {
   await signedIn(page);
   await server(page, { status: 403 });

@@ -1,10 +1,10 @@
-import { mine } from './_mine.js';
+import { mine, mineIs } from './_mine.js';
 import { guarded, json, readSaved, refuse, writeSaved } from './_lib.js';
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** Her save, as it is in the cloud, and what the app only shows to her. */
-export const GET = (request: Request): Promise<Response> => guarded(async () => (await refuse(request)) ?? json({ ...await readSaved(), mine: mine() }));
+export const GET = (request: Request): Promise<Response> => guarded(async () => (await refuse(request)) ?? json({ ...await readSaved(), mine: mine(), mineIs: mineIs() }));
 /** Saves over the version she had. When another device was faster, answers with what that one saved. */
 export const PUT = (request: Request): Promise<Response> => guarded(async () => {
   const no = await refuse(request);

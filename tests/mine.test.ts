@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, expect, test, vi } from 'vitest';
-import { mine as fromServer } from '../api/_mine';
+import { mine as fromServer, mineIs } from '../api/_mine';
 import { MINE } from './owner';
 import * as act from '@/domain/actions';
 import { bmiTrend, goalDate, goalProgress, plannedDate } from '@/domain/body';
@@ -26,7 +26,18 @@ test('nothing that is only hers is in the code everyone downloads', () => {
 test('what is hers comes from the server only, and a missing or broken one is nobody', () => {
   vi.stubEnv('ADMIN_JSON', JSON.stringify(MINE));
   expect(fromServer()).toEqual(MINE);
-  for (const wrong of ['', '{']) { vi.stubEnv('ADMIN_JSON', wrong); expect(fromServer()).toBeNull(); setMine(fromServer()); expect(getMine().names).toEqual({}); }
+  for (const wrong of ['', '{']) { vi.stubEnv('ADMIN_JSON', wrong); expect(fromServer()).toBeNull(); setMine(fromServer()); expect(getMine().names).toEqual({}); expect(mineIs()).toBe(wrong ? 'unreadable' : 'missing'); }
+});
+test('the variable is read however it was pasted', () => {
+  const text = JSON.stringify(MINE);
+  for (const way of [`'${text}'`, `ADMIN_JSON=${text}`, `${text}\n`, JSON.stringify(MINE, null, 2), JSON.stringify(text), text.replace(/ /, '\n')]) {
+    vi.stubEnv('ADMIN_JSON', way);
+    expect(fromServer()).toEqual(MINE);
+    expect(mineIs()).toBe('ok');
+  }
+  vi.unstubAllEnvs();
+  vi.stubEnv('admin_json', text);
+  expect(fromServer()).toEqual(MINE);
 });
 test('her names take the place of the ones in the story, in both languages', () => {
   const line = 'Ask Jack about Daniel';

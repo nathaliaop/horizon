@@ -12,7 +12,7 @@ import { lookAtWatch } from './watch';
 import { getSnapshot, onChange, replaceState } from './store';
 
 /** `in` is the owner, or a build without a login. Only the server can say it, and from then on it also holds without internet. `out` is a guest, who has the whole app too, kept on this device. */
-export interface Account { at: 'checking' | 'out' | 'in'; /** Why the login did not happen, or ended. While it is set, the login shows before anything else. */ why?: 'refused' | 'failed' | 'unreachable' | 'ended'; /** When the cloud last had everything. */ synced: number | null; behind: boolean }
+export interface Account { at: 'checking' | 'out' | 'in'; /** Why the login did not happen, or ended. While it is set, the login shows before anything else. */ why?: 'refused' | 'failed' | 'unreachable' | 'ended'; /** When the cloud last had everything. */ synced: number | null; behind: boolean; /** Why the owner's own names and texts are not here. */ mineIs?: 'missing' | 'unreadable' | undefined }
 
 /** Why the login shows on the next opening. */
 const DOOR = 'horizon.door';
@@ -62,7 +62,7 @@ const round = async (look: boolean): Promise<void> => {
   if (look) {
     const got = await ask('save', 'GET');
     if (!got.ok) return fail(got.why);
-    const cloud = got.body as { version: number; data: unknown; mine?: unknown };
+    const cloud = got.body as { version: number; data: unknown; mine?: unknown; mineIs?: string };
     const news = keepMine(cloud.mine);
     if (!OWNED) {
       keep(OWNER, '1');
@@ -71,7 +71,8 @@ const round = async (look: boolean): Promise<void> => {
       if (read(OWNER) === null) return say('out', 'failed');
       return reopen();
     }
-    if (news) set({});
+    const mineIs = cloud.mineIs === 'missing' || cloud.mineIs === 'unreadable' ? cloud.mineIs : undefined;
+    if (news || mineIs !== account.mineIs) set({ mineIs });
     if (cloud.data && cloud.version !== known?.version) take(cloud);
     // An emptied table would otherwise refuse every save from here on.
     if (!cloud.data) known = null;
