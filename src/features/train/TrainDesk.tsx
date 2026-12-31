@@ -15,11 +15,13 @@ import { Running, sessionName } from './Running';
 import { partNow, Stability, type Part } from './Stability';
 import { Strength } from './Strength';
 
-const Pick = ({ name, sub, done, on, onPick }: { name: string; sub: string; done: boolean; on: boolean; onPick: () => void }) => (
-  <button type="button" aria-current={on || undefined} onClick={onPick}>
-    <span className="grow"><b>{name}</b><span className="sub">{sub}</span></span>
-    {done && <span role="img" aria-label={t('session done')}><Icon name="check" size={18} weight={3.4} /></span>}
-    <Icon name="right" size={16} weight={3} />
+/** With a `day` the row is one line that starts with it, since the same session comes back through the week. What is done steps back. */
+const Pick = ({ name, day, sub, done, on, onPick }: { name: string; day?: string; sub?: string; done: boolean; on: boolean; onPick: () => void }) => (
+  <button type="button" className={done ? 'past' : undefined} aria-current={on || undefined} onClick={onPick}>
+    {day && <b className="day">{day}</b>}
+    <span className="grow"><b>{name}</b>{!day && <span className="sub">{sub}</span>}</span>
+    {day && sub && <span className="sub">{sub}</span>}
+    {done ? <span className="did" role="img" aria-label={t('session done')}><Icon name="check" size={16} weight={3.4} /></span> : <Icon name="right" size={16} weight={3} />}
   </button>
 );
 /** The name of a group is small and outside its box, so it never looks like something to tap. */
@@ -34,9 +36,9 @@ export const TrainDesk = () => {
   const open = (to: Route) => { if (to !== route) go(to); };
   const runs = slots.map((x) => {
     const plan = weekFor(weekOf(state, today), x.slot);
-    return { id: x.slot.id, at: x.slot.weekday, name: sessionName(state, today, x.slot), sub: `${say(x.slot.day)}, ${x.slot.zone === 'VO2' ? plan.hard.minutes : plan.minutes} min`, done: !!x.log };
+    return { id: x.slot.id, at: x.slot.weekday, name: sessionName(state, today, x.slot), day: say(x.slot.day), sub: `${x.slot.zone === 'VO2' ? plan.hard.minutes : plan.minutes} min`, done: !!x.log };
   });
-  const cardio = [...runs, { id: 'play', at: 5, name: t('Play'), sub: say('Sat'), done: !!play }].sort((a, b) => a.at - b.at);
+  const cardio = [...runs, { id: 'play', at: 5, name: t('Play'), day: say('Sat'), sub: '', done: !!play }].sort((a, b) => a.at - b.at);
   const list = (
     <nav className="picks" aria-label={t('Training')}>
       <Group name={say('Strength')}>{SPLITS.map(({ id }) => {
@@ -47,7 +49,7 @@ export const TrainDesk = () => {
         <Pick name={t('Morning moves')} sub={t('{n} of {m}', { n: outliveMoves(day), m: morningPlan(state, today).moves })} done={outliveMoves(day) >= MOBILITY_COUNTS} on={route === 'stability' && part === 'morning'} onPick={() => { setPart('morning'); open('stability'); }} />
         <Pick name={t('Stretches')} sub={t('After strength')} done={stretchMoves(day) >= STRETCH_COUNTS} on={route === 'stability' && part === 'after'} onPick={() => { setPart('after'); open('stability'); }} />
       </Group>
-      <Group name={t('Cardio')}>{cardio.map((x) => <Pick key={x.id} name={x.name} sub={x.sub} done={x.done} on={route === 'running' && session === x.id} onPick={() => { setSession(x.id); open('running'); }} />)}</Group>
+      <Group name={t('Cardio')}>{cardio.map((x) => <Pick key={x.id} name={x.name} day={x.day} sub={x.sub} done={x.done} on={route === 'running' && session === x.id} onPick={() => { setSession(x.id); open('running'); }} />)}</Group>
     </nav>
   );
   return (

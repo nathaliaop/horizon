@@ -62,7 +62,7 @@ const RunCard = ({ view: { slot, log }, next, onLog, onSpeeds }: { view: SlotVie
         <button type="button" className="link sm speeds" onClick={() => onSpeeds(on)}>{t('Change speeds')}</button>
         {streetFor(slot, state.run.week) && !race && <div className="tip"><StreetArt /><p><b>{t('Best on the street')}</b>{t('Pick a flat route and start slower than on the treadmill.')}</p></div>}
         {onFoot(on) && <Seg small label={t('Where')} options={RUN_WHERE} value={on} onPick={(on) => run(setRunOn(slot.id, on))} />}
-        <div className="cols2"><Btn big onClick={() => run(startRun(slot.id))}><Icon name="play" size={18} weight={3} />{t('Start')}</Btn><Btn big onClick={onLog}>{t('Did it')}</Btn></div>
+        <div className="cols2"><Btn big className="go" onClick={() => run(startRun(slot.id))}><Icon name="play" size={18} weight={3} />{t('Start')}</Btn><Btn big onClick={onLog}>{t('Did it')}</Btn></div>
       </div>}
     </Card>
   );

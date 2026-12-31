@@ -39,7 +39,7 @@
   [data-mode='dark'] .water .btn.pour { background: rgb(255 255 255 / .18); }
 
   /* Train: the week in a list, and what is picked beside it. */
-  main.desk { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 24px; }
+  main.desk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 24px; }
   main.desk > .title { position: absolute; clip-path: inset(50%); pointer-events: none; }
   .picks { align-self: start; position: sticky; top: 88px; display: grid; gap: 18px; }
   .picks h3 { font: 800 14px/1.2 var(--body); color: var(--deep); margin: 0 14px 6px; }
@@ -48,11 +48,20 @@
   .group button + button { border-top: 1px solid var(--rule); }
   .group b { display: block; font-size: 15px; }
   .group .sub { display: block; font-size: 13px; color: var(--deep); }
+  .group .day { flex: none; width: 32px; font-size: 14px; }
+  .group button:has(.day) { gap: 5px; min-height: 44px; }
+  .did { display: grid; flex: none; }
+  .group .day ~ .sub { white-space: nowrap; }
+  .group .past b { font-weight: 600; color: var(--deep); }
   .group button > svg:last-child { flex: none; color: var(--deep); }
   .group button:focus-visible { outline-offset: -4px; }
   .group button:hover { background: var(--off); }
   .group button[aria-current] { background: var(--accent); color: var(--on); }
-  .group button[aria-current] :is(.sub, svg) { color: inherit; }
+  .group button[aria-current] :is(.sub, svg, b) { color: inherit; }
+  /* Start is what the card is for. Where to run is only a choice, so it is quiet. */
+  .run-next .btn.go { background: var(--accent); color: var(--on); }
+  .run-next .seg button[aria-pressed='true'] { background: var(--sheet); color: inherit; }
+  [data-mode='dark'] .run-next .seg button[aria-pressed='true'] { background: rgb(255 255 255 / .16); }
   .desk > section > .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
   .desk > section > .flow > .tile:first-child { grid-column: 1 / -1; }
   .desk .one-move { grid-row: 1 / span 3; }
