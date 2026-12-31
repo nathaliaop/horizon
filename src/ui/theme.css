@@ -117,7 +117,7 @@ b, strong { font-weight: 800; }
 .card.tinted:is(.t-night, .t-lean, .t-fat) { background: var(--tile); color: var(--tile-ink); --deep: var(--tile-ink); --rule: color-mix(in srgb, var(--tile-ink) 16%, transparent); --off: color-mix(in srgb, var(--tile-ink) 14%, transparent); }
 /* On a coloured card, buttons and ticks take the card's own ink instead of the screen's colour. */
 .card.tinted:is(.t-night, .t-lean, .t-fat) { --accent: var(--tile-ink); --on: var(--tile); }
-.card.night { --deep: #cdc0f2; --rule: rgb(255 255 255 / .14); --off: rgb(0 0 0 / .28); --accent: #ffcf5c; --on: #2c2154; }
+.card.night { --deep: #b8d0f5; --rule: rgb(255 255 255 / .14); --off: rgb(0 0 0 / .28); --accent: #ffcf5c; --on: #12203b; }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .card-head:has(svg) { align-items: center; }
 .card-head > :last-child:not(h2) { color: var(--deep); white-space: nowrap; }

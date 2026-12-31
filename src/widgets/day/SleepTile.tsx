@@ -38,7 +38,7 @@ export const SleepTile = () => {
   };
   return (<>
     <div className="tile tall t-night">
-      <svg className="art" aria-hidden="true" viewBox="0 0 173 340" preserveAspectRatio="xMaxYMax slice"><Stars at={[[112, 20], [152, 40], [92, 104], [20, 88]]} /><Moon x={138} y={80} s={0.75} /><Ground d="M-5 268L60 252 110 264 178 246V350H-5Z" fill="#2C2154" /></svg>
+      <svg className="art" aria-hidden="true" viewBox="0 0 173 340" preserveAspectRatio="xMaxYMax slice"><Stars at={[[112, 20], [152, 40], [92, 104], [20, 88]]} /><Moon x={138} y={80} s={0.75} /><Ground d="M-5 268L60 252 110 264 178 246V350H-5Z" fill="#12203B" /></svg>
       <TileCover label={t('Log sleep')} onClick={() => setClock('bed')} />
       <div className="in sleep">
         <span className="lab">{t('Sleep')}</span>
@@ -48,7 +48,7 @@ export const SleepTile = () => {
         <span className="faces" role="group" aria-label={t('How was it?')}>{FACES.map((q) => <button key={q} type="button" aria-label={say(q, 'sleep')} aria-pressed={seen.quality === q} onClick={() => change({ quality: q })}><Face quality={q} size={32} /></button>)}</span>
       </div>
     </div>
-    {clock === 'bed' && <TimePopup title={t('Fell asleep')} value={seen.bed ?? aim.bed} from={12} tone="night" art={<><Stars at={[[40, 40], [70, 120], [300, 150], [24, 190]]} /><Moon x={284} y={26} s={1.1} /><Ground d="M-10 270L120 254 344 268V310H-10Z" fill="#2C2154" /></>} onSet={(bed) => change({ bed })} onClose={() => setClock(null)} />}
+    {clock === 'bed' && <TimePopup title={t('Fell asleep')} value={seen.bed ?? aim.bed} from={12} tone="night" art={<><Stars at={[[40, 40], [70, 120], [300, 150], [24, 190]]} /><Moon x={284} y={26} s={1.1} /><Ground d="M-10 270L120 254 344 268V310H-10Z" fill="#12203B" /></>} onSet={(bed) => change({ bed })} onClose={() => setClock(null)} />}
     {clock === 'wake' && <TimePopup title={t('Woke up')} value={seen.wake ?? aim.wake} tone="night" art={<Dawn />} onSet={(wake) => change({ wake })} onClose={() => setClock(null)} />}
   </>);
 };
