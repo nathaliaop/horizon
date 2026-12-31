@@ -69,12 +69,13 @@ export const Settings = () => {
   return (
     <Page title={t('Settings')} flow="two">
       {news.length > 0 && <Card className="rows"><Line name={t('Update the horizon app')} sub={news.map((x) => say(x)).join('. ')}><Btn onClick={() => { location.href = STORE; }}>Google Play</Btn></Line></Card>}
+      {OWNED && <><Section>{t('Account')}</Section><AccountCard /></>}
+      {CLOUD && !OWNED && <><Section>{t('Account')}</Section><Card className="rows"><Line name={t('Using without an account')} sub={t('Everything stays only on this device')}><Btn onClick={() => go('login')}>{t('Sign in')}</Btn></Line></Card></>}
       <Section>{t('Language')}</Section>
       <Card className="rows">
         <Line name={t('App language')}><Seg small className="mini" label={t('Language')} options={[{ value: 'auto', label: t('Auto') }, { value: 'pt', label: 'BR' }, { value: 'en', label: 'EN' }] as { value: LangChoice; label: string }[]} value={s.language} onPick={(language) => run(act.setSettings({ language }))} /></Line>
       </Card>
-      {OWNED && <><Section>{t('Account')}</Section><AccountCard /><Section>{t('Watch')}</Section><WatchLinkCard /></>}
-      {CLOUD && !OWNED && <><Section>{t('Account')}</Section><Card className="rows"><Line name={t('Using without an account')} sub={t('Everything stays only on this device')}><Btn onClick={() => go('login')}>{t('Sign in')}</Btn></Line></Card></>}
+      {OWNED && <><Section>{t('Watch')}</Section><WatchLinkCard /></>}
       <Section>{t('Your data')}</Section>
       <Card className="rows">
         <Line name={saved ? t('Saved on this device') : t('Not saved')} sub={saved ? (OWNED ? t('Also works offline. The full history stays only here.') : t('Works offline. Only meals, reports and barcodes you ask to look up are sent out.')) : t('This browser refuses to store data. Export before you close.')} />
