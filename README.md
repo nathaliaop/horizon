@@ -46,7 +46,7 @@ Without the settings below, the app has no login and data stays in the browser o
 
 ## Put it online, with a login
 
-Vercel serves the app and the small server in `api/`. Supabase does the login and keeps the days. Only the address in `ADMIN_EMAIL` gets in. Everyone else can use the whole app without an account, and their days stay on their own device. What only the owner should see, such as other names in the story, goes in `OWNER_JSON` (its shape is in `src/domain/mine.ts`), and nothing is missing without it.
+Vercel serves the app and the small server in `api/`. Supabase does the login and keeps the days. Only the address in `ADMIN_EMAIL` gets in. Everyone else can use the whole app without an account, and their days stay on their own device. What only the owner should see, such as other names in the story, goes in `ADMIN_JSON` (its shape is in `src/domain/mine.ts`), and nothing is missing without it.
 
 1. **Supabase**: connect this repository in Settings, Integrations, GitHub (working directory `.`, production branch `main`, automatic branching off). It runs `supabase/migrations` at the next push. Or paste that file in the SQL Editor.
 2. **Google**: in Google Cloud, Google Auth Platform, Clients, create a Web application. Its redirect address is the callback URL shown in Supabase, Authentication, Sign In / Providers, Google. Put the client ID and secret there.
@@ -56,5 +56,3 @@ Vercel serves the app and the small server in `api/`. Supabase does the login an
 The login is only built in when `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` were there during the build, so redeploy after changing them.
 
 The app speaks Portuguese and English. It follows the device until one is picked in Settings.
-
-How it is put together, and why, is in [HANDOFF.md](./HANDOFF.md).

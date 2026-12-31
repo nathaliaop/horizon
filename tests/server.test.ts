@@ -121,7 +121,7 @@ test('without ADMIN_EMAIL nobody gets in, and neither does a password or a missi
 });
 test('a save never writes over one it has not seen', async () => {
   const put = async (base: number, data: unknown) => { const r = await save.PUT(req('PUT', { base, data })); return [r.status, await r.json()]; };
-  vi.stubEnv('OWNER_JSON', JSON.stringify(MINE));
+  vi.stubEnv('ADMIN_JSON', JSON.stringify(MINE));
   expect(await (await save.GET(req('GET'))).json()).toMatchObject({ version: 0, data: null, mine: { names: {}, care: {}, words: {} } });
   expect(await put(0, good)).toEqual([200, { version: 1 }]);
   expect(await put(1, { ...good, split: 'upper' })).toEqual([200, { version: 2 }]);

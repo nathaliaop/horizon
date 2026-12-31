@@ -24,9 +24,9 @@ test('nothing that is only hers is in the code everyone downloads', () => {
   for (const s of secrets) for (const [f, text] of app) expect(new RegExp(`(?<!\\p{L})${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\p{L})`, 'iu').test(text), `${s} in ${f}`).toBe(false);
 });
 test('what is hers comes from the server only, and a missing or broken one is nobody', () => {
-  vi.stubEnv('OWNER_JSON', JSON.stringify(MINE));
+  vi.stubEnv('ADMIN_JSON', JSON.stringify(MINE));
   expect(fromServer()).toEqual(MINE);
-  for (const wrong of ['', '{']) { vi.stubEnv('OWNER_JSON', wrong); expect(fromServer()).toBeNull(); setMine(fromServer()); expect(getMine().names).toEqual({}); }
+  for (const wrong of ['', '{']) { vi.stubEnv('ADMIN_JSON', wrong); expect(fromServer()).toBeNull(); setMine(fromServer()); expect(getMine().names).toEqual({}); }
 });
 test('her names take the place of the ones in the story, in both languages', () => {
   const line = 'Ask Jack about Daniel';
