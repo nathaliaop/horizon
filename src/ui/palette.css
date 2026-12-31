@@ -1,11 +1,11 @@
 /* Generated once from the approved Mosaico boards. Each section has its own paper. */
-[data-section='today'] { --ink: #2C2154; --deep: #4A3A8C; --accent: #6B4FC0; --mid: #9D86DE; --soft: #C7B9F0; --pale: #E9E2FB; --sheet: #FAF8FF; --sun: #FFCF5C; --on: #FFFFFF; }
+[data-section='today'] { --ink: #4A1F18; --deep: #8A3D2C; --accent: #C44D2D; --mid: #E38B69; --soft: #F2C0AA; --pale: #F8E7DC; --sheet: #FFFBF8; --sun: #FFCF5C; --on: #FFFFFF; }
 [data-section='nutrition'] { --ink: #123F2F; --deep: #1D6443; --accent: #2C8049; --mid: #6DB65B; --soft: #A9D67E; --pale: #DFF1C8; --sheet: #F8FCF0; --sun: #FFD451; --on: #F8FCF0; }
 [data-section='train'] { --ink: #2A2A66; --deep: #45459C; --accent: #FF9130; --mid: #FFAB52; --soft: #FFCF8A; --pale: #FFEBC9; --sheet: #FFFBF1; --sun: #FFDC55; --on: #2A2A66; }
 [data-section='body'] { --ink: #12355B; --deep: #1F5283; --accent: #2A72A8; --mid: #5AA0CB; --soft: #9ACBE4; --pale: #D2EAF5; --sheet: #F4FAFD; --sun: #FFDF8A; --on: #F4FAFD; }
 [data-section='climb'], [data-section='sheet'] { --ink: #4A1238; --deep: #8A2A5C; --accent: #B52E68; --mid: #DD7BA2; --soft: #F3B4CC; --pale: #FBDCE7; --sheet: #FFF7FA; --sun: #FFD25E; --on: #FFFFFF; }
 [data-section='setup'] { --ink: #12383D; --deep: #20606A; --accent: #1F7580; --mid: #6FB3B8; --soft: #A9D8D8; --pale: #D3EEEA; --sheet: #F6FCFB; --sun: #FFCE54; --on: #FFFFFF; }
-[data-mode='dark'] [data-section='today'] { --ink: #F1EDFF; --deep: #C0B5F0; --accent: #A78FF5; --mid: #574A9C; --soft: #3F3578; --pale: #110D30; --sheet: #2D2560; --sun: #FFCF5C; --on: #17132F; }
+[data-mode='dark'] [data-section='today'] { --ink: #FFF0E8; --deep: #F0B69E; --accent: #F4966A; --mid: #964935; --soft: #6B3224; --pale: #24110E; --sheet: #3B1D18; --sun: #FFCF5C; --on: #24110E; }
 [data-mode='dark'] [data-section='nutrition'] { --ink: #E9F7E4; --deep: #A3CFAE; --accent: #6CC07A; --mid: #2F7A55; --soft: #24604A; --pale: #0A2318; --sheet: #15392B; --sun: #FFD451; --on: #0B1F18; }
 [data-mode='dark'] [data-section='train'] { --ink: #FFEDE4; --deep: #F3B9A6; --accent: #FF9A3C; --mid: #A8443C; --soft: #7E2F30; --pale: #330F14; --sheet: #521C22; --sun: #FFDC55; --on: #330F14; }
 [data-mode='dark'] [data-section='body'] { --ink: #E4F3FC; --deep: #A0C8E2; --accent: #5FB0E0; --mid: #2F6F9E; --soft: #22557B; --pale: #06233A; --sheet: #123A58; --sun: #FFDF8A; --on: #06233A; }
