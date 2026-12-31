@@ -68,13 +68,16 @@ test('on a computer Body shows both methods and the four sides, and a name in th
   await names.nth(1).click();
   await expect(lines).toHaveCount(all);
 });
-test('on a computer the two methods stand side by side, with the blood test under both and no card alone', async ({ page, app }) => {
+test('on a computer the three columns of Body end together, with the blood test under them from side to side', async ({ page, app }) => {
   await app.open('body', new URL('http://localhost:4181/').href);
   const card = async (name: string) => (await page.locator('main .card').filter({ has: page.getByRole('heading', { name, exact: true }) }).first().boundingBox())!;
   const [folds, scale, blood] = [await card(app.say('Skinfold')), await card(app.say('BIA')), await card(app.t('Blood test'))];
   expect(scale.y).toBeCloseTo(folds.y, 0);
   expect(blood.y).toBeGreaterThan(folds.y + folds.height);
-  expect(blood.width).toBeGreaterThan(folds.width * 2);
+  expect(blood.width).toBeGreaterThan(folds.width * 3);
+  const ends = await page.locator('main .card').evaluateAll((all) => [...new Set(all.map((x) => x.parentElement!))].filter((x) => x.matches('.beside, .under')).map((x) => x.lastElementChild!.getBoundingClientRect().bottom));
+  expect(ends).toHaveLength(2);
+  expect(Math.max(...ends) - Math.min(...ends)).toBeLessThan(2);
 });
 test('a page longer than the window fades at the foot until its end, and one that fits does not', async ({ page, app }) => {
   const fade = page.locator('.more');

@@ -46,7 +46,7 @@ export const BloodCard = () => {
       {ranged.length > 0 && !out.length && <p style={{ margin: '14px 0 0' }}><b>{t('{n} of {m} inside your lab’s range.', { n: ranged.length, m: ranged.length })}</b></p>}
       {out.length > 0 && <div className="blood-out"><h3>{t('{n} of {m} outside your lab’s range', { n: out.length, m: ranged.length })}</h3>
         <div className="measures">{out.map((r) => <BloodLine key={r.id} row={r} test={test?.date} onOpen={() => setAbout(r)} />)}</div></div>}
-      {groups.length > 0 && <div className="readings">{groups.map((g) => <button key={g.name} type="button" onClick={() => setGroup(g.name)}><b>{say(g.name)}</b>{g.inside < g.ranged ? <b className="out">{t('{n} outside', { n: g.ranged - g.inside })}</b> : <span className="sm">{g.ranged ? t('All in range') : t('{n} results', { n: g.rows.length })}</span>}</button>)}</div>}
+      {groups.length > 0 && <div className="readings">{groups.map((g) => <button key={g.name} type="button" onClick={() => setGroup(g.name)}><b>{say(g.name)}</b>{g.inside < g.ranged ? <b className="out">{t('{n} outside', { n: g.ranged - g.inside })}</b> : <span className="sm">{g.ranged ? t('All in range') : t(g.rows.length === 1 ? '1 result' : '{n} results', { n: g.rows.length })}</span>}</button>)}</div>}
       {said && <div className="body-shift"><b>{said}</b><span className="sm muted">{t('Compared with the test before. Small changes count as the same.')}</span></div>}
       </div>{main.length > 0 && <div className="measures">{groups.length > 0 && <h3 className="blood-group">{t('Main results')}</h3>}
         {main.map((r) => <BloodLine key={r.id} row={r} test={test?.date} onOpen={() => setAbout(r)} />)}</div>}</div>

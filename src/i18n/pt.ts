@@ -731,6 +731,7 @@ export const pt = {
   'Also there, but not kept here: {x}.': 'Também aparece, mas não fica guardado aqui: {x}.',
   'and {n} more': 'e mais {n}',
   '{n} results': '{n} resultados',
+  '1 result': '1 resultado',
   'All in range': 'Tudo dentro da faixa',
   '{n} outside': '{n} fora da faixa',
   '{n} of {m} outside your lab’s range': '{n} de {m} fora da faixa do laboratório',

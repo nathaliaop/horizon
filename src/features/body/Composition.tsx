@@ -5,6 +5,7 @@ import { assessmentsOf, readingsOf, type DatedAssessment, type ShownReading } fr
 import { dateSeen, type DateKey } from '@/domain/dates';
 import type { Method } from '@/domain/types';
 import { run, useHorizon } from '@/state/store';
+import { useWide } from '@/state/wide';
 import { Icon } from '@/ui/icons';
 import { Btn, Card, Seg } from '@/ui/kit';
 import { Menu } from '@/ui/Menu';
@@ -19,6 +20,7 @@ import { ReadingPopup } from './ReadingPopup';
 /** What the body is made of, by one method. With `onMethod` it has a menu to change to the other. */
 export const Composition = ({ method, onMethod }: { method: Method; onMethod?: (method: Method) => void }) => {
   const { state, today } = useHorizon();
+  const wide = useWide();
   /** The last assessment removed, kept while this page is open. */
   const [gone, setGone] = useState<DatedAssessment | null>(null);
   const [files, setFiles] = useState<File[]>([]);
@@ -54,7 +56,7 @@ export const Composition = ({ method, onMethod }: { method: Method; onMethod?: (
             <div className="line"><span className="grow"><b className="name">{t('Lean mass')}</b></span><b className="nowrap">{num(100 - a.fatPct, 1)}% · {num(a.leanKg, 1)} kg</b></div>
             {a.muscleKg && <div className="line"><span className="grow"><b className="name">{t('Skeletal muscle')}</b><span className="sm muted">{t('Part of lean. The rest is organs, bones and fluids')}</span></span><b className="nowrap">{num((a.muscleKg / (a.fatKg + a.leanKg)) * 100, 1)}% · {num(a.muscleKg, 1)} kg</b></div>}
           </div>
-          {extra.length > 0 && <details className="all"><summary>{t('See all ({n})', { n: extra.length })}<Icon name="down" size={16} weight={3} /></summary><div className="readings">{extra.map((r) => <button key={r.name} type="button" onClick={() => setReadingOf(r)}><span className="sm">{say(r.name, 'reading')}</span><b>{num(r.value, r.digits)}{r.unit}</b>{r.before !== undefined && <Change now={r.value} before={r.before} digits={r.digits} />}</button>)}</div></details>}</>}
+          {extra.length > 0 && <details className="all" open={wide}><summary>{t('See all ({n})', { n: extra.length })}<Icon name="down" size={16} weight={3} /></summary><div className="readings">{extra.map((r) => <button key={r.name} type="button" onClick={() => setReadingOf(r)}><span className="sm">{say(r.name, 'reading')}</span><b>{num(r.value, r.digits)}{r.unit}</b>{r.before !== undefined && <Change now={r.value} before={r.before} digits={r.digits} />}</button>)}</div></details>}</>}
         </div>
         <AddResult onFiles={(list) => { setFiles(list); setPopup('assessment'); }} onType={() => setPopup('assessment')} />
       </Card>
