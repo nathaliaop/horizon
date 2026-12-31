@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">horizon</string>
+    <string name="code">Código do horizon</string>
+    <string name="checking">Conectando</string>
+    <string name="wrong">Esse código não funcionou</string>
+    <string name="offline">Sem internet</string>
+    <string name="erase">Apagar</string>
+    <string name="of_ml">de %1$s ml</string>
+    <string name="of_mg">de %1$s mg hoje</string>
+    <string name="full">Por hoje é só</string>
+    <string name="rest">Descanso</string>
+    <string name="start">Começar</string>
+    <string name="skip">Pular</string>
+    <string name="more">+15 s</string>
+    <string name="go">Próxima série</string>
+    <string name="taken">Tomei</string>
+    <string name="later">Depois</string>
+    <string name="meds">Remédios</string>
+    <string name="none">Nenhum hoje</string>
+    <string name="all">Tudo tomado</string>
+    <string name="undo">Desfazer</string>
+    <string name="undo_what">Desfazer %1$s</string>
+    <string name="set_of">Série %1$d de %2$d</string>
+    <string name="set_done">Série %1$d feita</string>
+    <string name="all_done">Tudo feito</string>
+    <string name="change">Mudar %1$s</string>
+    <string name="lighter">Menos peso</string>
+    <string name="heavier">Mais peso</string>
+    <string name="fewer">Menos repetições</string>
+    <string name="more_reps">Mais repetições</string>
+    <string name="ok">OK</string>
+    <string name="cardio">Cardio</string>
+    <string name="minutes">%1$d min</string>
+    <string name="round_of">Volta %1$d de %2$d</string>
+    <string name="pause">Pausar</string>
+    <string name="resume">Retomar</string>
+    <string name="finish">Concluir</string>
+</resources>

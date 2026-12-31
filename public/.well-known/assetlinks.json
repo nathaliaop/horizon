@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.horizonclimb",
+      "sha256_cert_fingerprints": [
+        "23:1F:B2:4E:20:9D:00:C6:F0:4A:BA:58:DC:B8:AB:BA:47:B3:63:7F:B8:A0:A0:89:EB:4B:6D:0B:88:C8:2B:EF"
+      ]
+    }
+  }
+]

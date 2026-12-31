@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Yeseva One'; font-weight: 400; font-display: swap;
+  src: url('@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Mulish Variable'; font-weight: 200 1000; font-display: swap;
+  src: url('@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2') format('woff2-variations');
+}

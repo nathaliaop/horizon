@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-demo
+dist-login
+.vercel
+*.local
+.DS_Store
+coverage
+test-results
+playwright-report
+# The app signing file stays out of GitHub
+/signing
+*.jks
+# Secret keys stay out of GitHub
+.env
+.env.*
+!.env.example

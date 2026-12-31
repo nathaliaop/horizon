@@ -1,0 +1,124 @@
+import { EVENTS } from '../src/domain/game/story';
+import { expect, REAL, test } from './kit';
+
+test('from the climber to a failed roll, the bigger die and the next event', async ({ page, app }) => {
+  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.setViewportSize({ width: 340, height: 780 });
+  await app.open('climb');
+  const card = page.locator('.story');
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await app.looksRight('before the story');
+  await app.tap(app.t('Make your climber'));
+  await app.looksRight('climber');
+  await app.tap(app.say('Curly', 'look'));
+  await app.tap(app.say('Harmonica'));
+  await app.tap(app.t('Start the story'));
+  await app.looksRight('first event');
+  await page.getByRole('button', { name: new RegExp(app.say('Tell them the truth')) }).click();
+  // The failed roll waits for her answer, also after closing the app.
+  await expect(card).toContainText(app.t('It failed. A flame rolls the white die again, and the new number stays.'));
+  await app.looksRight('a flame can save it');
+  await app.tap(app.t('Accept, lose 1 heart'));
+  await expect(card).toContainText(app.t('Your next skill die is one size bigger.'));
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await app.looksRight('failed roll');
+  await app.tap(app.t('Next event'));
+  await expect(card).toContainText('d4d10');
+  await expect(card).toContainText(app.say('Outside, the wind plays three notes. You know them. They are the first ones you learnt on your harmonica.'));
+  await app.looksRight('second event');
+  await page.getByRole('button', { name: new RegExp(app.say('Ask Jack about Daniel')) }).click();
+  await app.tap(app.t('Next event'));
+  await app.looksRight('third event');
+  await page.getByRole('button', { name: new RegExp(app.say('Go first')) }).click();
+  await app.tap(app.t('Accept, lose 1 heart'));
+  for (const e of EVENTS.slice(3)) {
+    await app.tap(app.t('Next event'));
+    await app.looksRight(e.id);
+    await page.getByRole('button', { name: new RegExp(app.say(e.choices.at(-1)!.label)) }).click();
+    if (e.choices.at(-1)!.skill) await app.tap(app.t('Accept, lose 1 heart'));
+  }
+  await expect(card).toContainText(app.t('The end'));
+  await app.tap(app.t('The story so far'));
+  await app.looksRight('the story so far');
+  await app.open('sheet');
+  await expect(page.getByRole('img', { name: app.t('Closeness {n} of {m}', { n: 5, m: 5 }) }).first()).toBeVisible();
+  await app.looksRight('companions');
+  await app.tap(app.t('Change look'));
+  await expect(page.locator('dialog')).not.toContainText(app.t('In your pocket'));
+  await app.looksRight('change of look');
+});
+test('a flag on Summit says an event is waiting, and opening Summit takes it down', async ({ page, app }) => {
+  await app.open('today');
+  const flag = page.locator('.nav .planted');
+  const summit = page.getByRole('navigation').getByRole('button', { name: app.say('Summit'), exact: true });
+  await expect(flag).toHaveCount(1);
+  await expect(summit).toHaveAttribute('aria-description', app.t('A story event is waiting'));
+  await app.looksRight('the flag');
+  await summit.click();
+  await expect(flag).toHaveCount(0);
+  await expect(page.locator('.story')).toBeVisible();
+  await page.getByRole('navigation').getByRole('button', { name: app.say('Today'), exact: true }).click();
+  await expect(flag).toHaveCount(0);
+  await app.open('climb', REAL);
+  await app.tap(app.t('Make your climber'));
+  await app.tap(app.t('Start the story'));
+  await page.getByRole('button', { name: new RegExp(app.say('Check the knots with Jack')) }).click();
+  const ending = await page.locator('.story h2').innerText();
+  await page.reload();
+  await expect(page.locator('.story h2')).toHaveText(ending);
+});
+test('a roll that works lifts her, and Summit explains how it all fits together', async ({ page, app }) => {
+  await page.addInitScript(() => { Math.random = () => 0.99; });
+  await app.open('climb');
+  const before = await app.altitude();
+  await app.tap(app.t('Make your climber'));
+  await app.tap(app.t('Start the story'));
+  await page.getByRole('button', { name: new RegExp(app.say('Tell them the truth')) }).click();
+  const climbed = Number((await page.locator('.story .told b').innerText()).match(/([\d.,]+) m/)![1]!.replace(/[.,]/g, ''));
+  expect(climbed).toBeGreaterThan(0);
+  expect(await app.altitude()).toBe(before + climbed);
+  await app.looksRight('a roll that works');
+  await app.tap(app.t('How it works'));
+  await expect(page.locator('h1')).toHaveText(app.t('How it works'));
+  // The game on one screen, and nothing to tap. The owner's reasons are only for the owner.
+  await page.setViewportSize({ width: 384, height: 746 });
+  await expect(page.locator('main button, main a')).toHaveCount(0);
+  const game = page.locator('.parts');
+  await expect(game).toHaveCount(1);
+  const bottom = await game.evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(bottom).toBeLessThanOrEqual((await page.getByRole('navigation').last().boundingBox())!.y);
+  await app.looksRight('how it works');
+});
+test('a flame rolls the white die again and can turn it around', async ({ page, app }) => {
+  await page.addInitScript(() => { Math.random = () => (window as unknown as { luck?: number }).luck ?? 0; });
+  await app.open('climb');
+  const flames = page.locator('.story .holding').getByRole('img').last();
+  await app.tap(app.t('Make your climber'));
+  await app.tap(app.t('Start the story'));
+  const had = Number((await flames.getAttribute('aria-label'))!.match(/\d/)![0]);
+  await page.getByRole('button', { name: new RegExp(app.say('Tell them the truth')) }).click();
+  await page.evaluate(() => { (window as unknown as { luck: number }).luck = 0.99; });
+  await app.tap(app.t('Roll again, 1 flame'));
+  await expect(page.getByRole('button', { name: app.t('Roll again, 1 flame') })).toHaveCount(0);
+  await app.looksRight('rolled again');
+  await app.open('sheet');
+  await expect(page.locator('main')).toContainText(`${had - 1} / 3`);
+});
+test('the real app has no button to hurry the story', async ({ page, app }) => {
+  await app.open('climb', REAL);
+  await app.tap(app.t('Make your climber'));
+  await app.tap(app.t('Start the story'));
+  await page.getByRole('button', { name: new RegExp(app.say('Check the knots with Jack')) }).click();
+  await expect(page.locator('main')).toContainText(app.t('The story goes on after {n} active days.', { n: 5 }));
+  await expect(page.getByRole('button', { name: app.t('Next event') })).toHaveCount(0);
+});
+test('the race date can be corrected and put back', async ({ page, app }) => {
+  await app.open('running');
+  await page.locator('main .tile').first().click();
+  await app.pickDay('2027-11-28');
+  await app.tap(app.t('Save the date'));
+  await expect(page.locator('main .tile').first()).not.toContainText(app.t('Tap to set the date'));
+  await page.locator('main .tile').first().click();
+  await app.tap(app.t('Back to the expected date'));
+  await expect(page.locator('main .tile').first()).toContainText(app.t('Tap to set the date'));
+});

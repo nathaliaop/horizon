@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace = "app.horizonclimb.wrist"
+    compileSdk = 37
+    defaultConfig {
+        applicationId "app.horizonclimb"
+        minSdk = 30
+        targetSdk = 37
+        // See the one of the phone.
+        versionCode((System.getenv("HORIZON_BUILD") ?: "1").toInteger() * 2 + 1)
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // The only place this app ever sends anything to.
+        buildConfigField "String", "SERVER", "\"https://horizon-climb.vercel.app\""
+    }
+    // The screens also run without a watch, on any computer: see ScreensTest.
+    testOptions { unitTests { includeAndroidResources = true; all { systemProperty 'robolectric.graphicsMode', 'NATIVE'; maxHeapSize = '2g' } } }
+    buildFeatures { buildConfig = true; compose = true }
+    // The icon, and what the phone and the watch do alike.
+    sourceSets { main { res.srcDir '../shared/res'; kotlin.srcDir '../shared/kotlin' } }
+    // The signing file never goes into git. Without it the build is signed with this machine's debug key.
+    def key = System.getenv("HORIZON_KEYSTORE")
+    signingConfigs {
+        if (key) release {
+            storeFile file(key)
+            storePassword System.getenv("HORIZON_KEYSTORE_PASSWORD")
+            keyAlias "horizon"
+            keyPassword System.getenv("HORIZON_KEYSTORE_PASSWORD")
+        }
+    }
+    buildTypes {
+        // Tests never talk to the real server.
+        debug { buildConfigField "String", "SERVER", "\"http://127.0.0.1:1\"" }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig key ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity-compose:1.13.0'
+    implementation 'androidx.compose.foundation:foundation:1.12.1'
+    implementation 'androidx.wear.compose:compose-foundation:1.6.2'
+    implementation 'androidx.wear:wear:1.4.0'
+    implementation 'androidx.wear:wear-ongoing:1.1.1'
+    implementation 'androidx.work:work-runtime:2.12.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+    androidTestImplementation 'androidx.test:core:1.7.0'
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.12.1'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'androidx.test.ext:junit:1.3.0'
+    testImplementation 'androidx.test:core:1.7.0'
+    testImplementation 'androidx.compose.ui:ui-test-junit4:1.12.1'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest:1.12.1'
+}

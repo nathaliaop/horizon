@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+# A newer change stops the check of the one before. A run asked for by hand is left alone.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:coverage
+  # About 25 minutes of the 2,000 a month, so only when asked for: Actions, ci, Run workflow.
+  screens:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [pt-light, pt-dark, en-light, en-dark]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run build:demo && npm run build:login
+      - run: npx playwright test --project ${{ matrix.project }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: 'report-${{ matrix.project }}', path: playwright-report }

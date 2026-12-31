@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">horizon</string>
+    <string name="connect">In horizon, go to Settings, Watch, and tap Connect.</string>
+    <string name="open_horizon">Open horizon</string>
+    <string name="missing">This phone needs Health Connect.</string>
+    <string name="get">Get it</string>
+    <string name="allow">Allow sleep, steps and weight to be read. In Samsung Health and in the app of the scale, also turn on Health Connect.</string>
+    <string name="allow_button">Allow</string>
+    <string name="working">Sending to horizon.</string>
+    <string name="done">All sent, last at %1$s.</string>
+    <string name="alone">It sends by itself about every 15 minutes.</string>
+    <string name="by_hand">To send by itself, it also needs to be allowed to read in the background.</string>
+    <string name="offline">Could not reach horizon. It will try again.</string>
+    <string name="refused">horizon no longer accepts this phone. Connect again in Settings, Watch.</string>
+    <string name="again">Try again</string>
+    <string name="back">Back to horizon</string>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://horizon-climb.vercel.app\"}}]</string>
+    <string name="why_health">horizon reads your sleep, steps and weight so you do not have to type them.\n\nIt only reads. It sends them to your own horizon account, and to nobody else. Disconnect in horizon, Settings, Watch, erases them from there.\n\nThe whole privacy policy:\n%1$s</string>
+</resources>

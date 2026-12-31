@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">horizon</string>
+    <string name="connect">No horizon, vá em Ajustes, Relógio, e toque em Conectar.</string>
+    <string name="open_horizon">Abrir o horizon</string>
+    <string name="missing">Este celular precisa da Conexão Saúde.</string>
+    <string name="get">Baixar</string>
+    <string name="allow">Permita a leitura de sono, passos e peso. No Samsung Health e no app da balança, ligue também a Conexão Saúde.</string>
+    <string name="allow_button">Permitir</string>
+    <string name="working">Enviando para o horizon.</string>
+    <string name="done">Tudo enviado, por último às %1$s.</string>
+    <string name="alone">Ele envia sozinho mais ou menos a cada 15 minutos.</string>
+    <string name="by_hand">Para enviar sozinho, ele também precisa de permissão para ler em segundo plano.</string>
+    <string name="offline">Não deu para falar com o horizon. Ele vai tentar de novo.</string>
+    <string name="refused">O horizon não aceita mais este celular. Conecte de novo em Ajustes, Relógio.</string>
+    <string name="again">Tentar de novo</string>
+    <string name="back">Voltar ao horizon</string>
+    <string name="why_health">O horizon lê seu sono, passos e peso para você não precisar digitar.\n\nEle só lê. Envia para a sua própria conta do horizon, e para mais ninguém. Desconectar, em Ajustes, Relógio, apaga os dados de lá.\n\nA política de privacidade completa:\n%1$s</string>
+</resources>

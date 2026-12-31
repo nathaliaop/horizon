@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">horizon</string>
+    <string name="code">Code from horizon</string>
+    <string name="checking">Connecting</string>
+    <string name="wrong">That code did not work</string>
+    <string name="offline">No internet</string>
+    <string name="erase">Erase</string>
+    <string name="of_ml">of %1$s ml</string>
+    <string name="of_mg">of %1$s mg today</string>
+    <string name="full">That is all for today</string>
+    <string name="rest">Rest</string>
+    <string name="start">Start</string>
+    <string name="skip">Skip</string>
+    <string name="more">+15 s</string>
+    <string name="go">Next set</string>
+    <string name="taken">Taken</string>
+    <string name="later">Later</string>
+    <string name="meds">Meds</string>
+    <string name="none">None today</string>
+    <string name="all">All taken</string>
+    <string name="undo">Undo</string>
+    <string name="undo_what">Undo %1$s</string>
+    <string name="set_of">Set %1$d of %2$d</string>
+    <string name="set_done">Finish set %1$d</string>
+    <string name="all_done">All done</string>
+    <string name="change">Change %1$s</string>
+    <string name="lighter">Less weight</string>
+    <string name="heavier">More weight</string>
+    <string name="fewer">Fewer reps</string>
+    <string name="more_reps">More reps</string>
+    <string name="ok">OK</string>
+    <string name="cardio">Cardio</string>
+    <string name="minutes">%1$d min</string>
+    <string name="round_of">Round %1$d of %2$d</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="finish">Finish</string>
+</resources>

@@ -1,0 +1,89 @@
+name: watch apps
+# About 20 minutes of the 2,000 a month, so only when asked for: Actions, watch apps, Run workflow.
+on:
+  workflow_dispatch:
+jobs:
+  # A simulated Android 14 phone, with the real Health Connect in it.
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Let the simulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:bundleRelease --console=plain
+        working-directory: helper
+      - name: Room for the simulated phone, which wants 8 GB
+        run: sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Simulated phone
+        env: { ANDROID_AVD_HOME: '${{ runner.temp }}/avd' }
+        run: |
+          mkdir -p "$ANDROID_AVD_HOME" shots
+          SDK=$ANDROID_HOME/cmdline-tools/latest/bin
+          ADB=$ANDROID_HOME/platform-tools/adb
+          IMAGE='system-images;android-34;google_apis;x86_64'
+          yes | $SDK/sdkmanager --install "$IMAGE" emulator platform-tools > /dev/null
+          echo no | $SDK/avdmanager create avd -n phone -k "$IMAGE" -d pixel_6
+          $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot &
+          sleep 10; kill -0 $! # stops here if the simulator did not start
+          timeout 400 $ADB wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          $ADB install helper/app/build/outputs/apk/debug/app-debug.apk
+          $ADB shell am start -W -n app.horizonclimb/.HealthActivity; sleep 6; $ADB exec-out screencap -p > shots/connect.png
+          $ADB shell am start -W -a android.intent.action.VIEW -d "horizon://pair?key=hw_$(printf 'a%.0s' $(seq 43))" app.horizonclimb; sleep 4; $ADB exec-out screencap -p > shots/allow.png
+          cd helper && ./gradlew :app:connectedDebugAndroidTest --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: watch-app, path: "shots\nhelper/app/build/reports" }
+  # A simulated round watch, the smallest there is, in both languages.
+  wrist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Let the simulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: ./gradlew :watch:assembleDebug :watch:assembleDebugAndroidTest :watch:bundleRelease --console=plain
+        working-directory: helper
+      - name: Room for the simulated watch
+        run: sudo rm -rf /usr/share/dotnet /usr/local/.ghcup /opt/hostedtoolcache/CodeQL && df -h /
+      - name: Simulated watch
+        env: { ANDROID_AVD_HOME: '${{ runner.temp }}/avd' }
+        run: |
+          mkdir -p "$ANDROID_AVD_HOME" shots
+          SDK=$ANDROID_HOME/cmdline-tools/latest/bin
+          ADB=$ANDROID_HOME/platform-tools/adb
+          IMAGE='system-images;android-34;android-wear;x86_64'
+          APP=app.horizonclimb
+          yes | $SDK/sdkmanager --install "$IMAGE" emulator platform-tools > /dev/null
+          echo no | $SDK/avdmanager create avd -n watch -k "$IMAGE" -d wearos_small_round
+          $ANDROID_HOME/emulator/emulator -avd watch -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot &
+          sleep 10; kill -0 $! # stops here if the simulator did not start
+          timeout 400 $ADB wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 2; done'
+          $ADB install helper/watch/build/outputs/apk/debug/watch-debug.apk
+          $ADB install helper/watch/build/outputs/apk/androidTest/debug/watch-debug-androidTest.apk
+          $ADB shell settings put system screen_off_timeout 600000
+          # The watch goes on starting for a while after it says it is done.
+          sleep 45; $ADB shell input keyevent KEYCODE_WAKEUP; $ADB shell input keyevent KEYCODE_HOME; sleep 5
+          # Taps are sent only with internet, and the watch takes a while to have it.
+          $ADB shell svc wifi enable || true; $ADB shell svc data enable || true
+          for i in $(seq 40); do $ADB shell dumpsys connectivity | grep -qE 'Active default network: [0-9]+' && break; sleep 3; done
+          $ADB shell dumpsys connectivity | grep -m1 'Active default network'
+          good=yes
+          for lang in en-US pt-BR; do
+            $ADB shell cmd locale set-app-locales $APP --locales $lang
+            timeout 300 $ADB shell am instrument -w $APP.test/androidx.test.runner.AndroidJUnitRunner | tee said.txt
+            grep -q '^OK (' said.txt || { good=no; $ADB exec-out screencap -p > shots/$lang-stopped.png; $ADB logcat -d -t 400 > shots/$lang.log; }
+            $ADB pull /sdcard/Android/data/$APP/files shots/$lang || true
+          done
+          test $good = yes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: wrist-app, path: shots }
