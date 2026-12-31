@@ -76,15 +76,18 @@ test('on a computer the two methods stand side by side, with the blood test unde
   expect(blood.y).toBeGreaterThan(folds.y + folds.height);
   expect(blood.width).toBeGreaterThan(folds.width * 2);
 });
-test('a page longer than the window has an arrow until it is scrolled, and one that fits has none', async ({ page, app }) => {
-  const more = page.getByRole('button', { name: app.t('More below') });
+test('a page longer than the window fades at the foot until its end, and one that fits does not', async ({ page, app }) => {
+  const fade = page.locator('.more');
   await page.setViewportSize({ width: 1440, height: 900 });
   await app.open('body', new URL('http://localhost:4181/').href);
-  await more.click();
-  await expect(more).toHaveCount(0);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await expect(fade).toBeVisible();
+  await expect(fade).toHaveCSS('pointer-events', 'none');
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect(fade).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(fade).toHaveCount(0);
   await app.open('today', new URL('http://localhost:4181/').href);
-  await expect(more).toHaveCount(0);
+  await expect(fade).toHaveCount(0);
 });
 test('on a computer the dark look reads well too', async ({ page, app }) => {
   await page.emulateMedia({ colorScheme: 'dark' });

@@ -28,7 +28,6 @@ export const pt = {
   '{x} since {date}': '{x} desde {date}',
   'Goal for {n} kg: {x}': 'Meta para {n} kg: {x}',
   'See all ({n})': 'Ver tudo ({n})',
-  'More below': 'Tem mais embaixo',
   '{n}% of the loss was fat.': '{n}% da perda foi gordura.',
   'Part of lean. The rest is organs, bones and fluids': 'Parte da massa magra. O resto são órgãos, ossos e líquidos',
   'Anything from your body?': 'Algum sinal do corpo?',
