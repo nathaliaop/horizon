@@ -1,13 +1,13 @@
 /* The look of a computer: a near-white page under a sky in the section's colour, with thin borders in place of shadows.
    A phone keeps its coloured paper. The same width as state/wide.ts and the last block of theme.css. */
 @media (min-width: 1080px) {
-  [data-mode='light'] .app[data-section='today'] { --sky: #FFD58A; --far: #FFBC63; --near: #F5983D; --accent: #C6510D; --ink: #3E1E0A; --deep: #7A3E0E; --pale: #FBF0DC; --mid: #F5983D; --soft: #FFBC63; }
+  [data-mode='light'] .app[data-section='today'] { --sky: #FFD9A0; --far: #FFC070; --near: #F79A4B; --accent: #B8500F; --ink: #2A2A66; --deep: #55558A; --pale: #F8EEDD; --mid: #F79A4B; --soft: #FFC070; }
   [data-mode='light'] .app[data-section='nutrition'] { --sky: #CFE9B0; --far: #A9D67E; --near: #7FBF6A; --accent: #2C8049; --ink: #123F2F; --deep: #3B6650; --pale: #EAF2E1; --mid: #7FBF6A; --soft: #A9D67E; }
   [data-mode='light'] .app[data-section='train'] { --sky: #D9CDF7; --far: #C3B2EF; --near: #A892E2; --accent: #6B4FC0; --ink: #2C2154; --deep: #574A86; --pale: #EFEBF8; --mid: #A892E2; --soft: #C3B2EF; }
   [data-mode='light'] .app[data-section='body'] { --sky: #BFE0F2; --far: #94C8E6; --near: #63A6D2; --accent: #2A72A8; --ink: #12355B; --deep: #3F6184; --pale: #E6F0F6; --mid: #63A6D2; --soft: #94C8E6; }
   [data-mode='light'] .app:is([data-section='climb'], [data-section='sheet']) { --sky: #F9C9DA; --far: #EFA3C0; --near: #D97BA3; --accent: #B52E68; --ink: #4A1238; --deep: #7F3F62; --pale: #F9EAF0; --mid: #D97BA3; --soft: #EFA3C0; }
   [data-mode='light'] .app[data-section='setup'] { --sky: #C4E6E2; --far: #9BD0CD; --near: #6FB3B8; --accent: #1F7580; --ink: #12383D; --deep: #3D6468; --pale: #E5F1EF; --mid: #6FB3B8; --soft: #9BD0CD; }
-  [data-mode='dark'] .app[data-section='today'] { --sky: #4D2B10; --far: #703F18; --near: #945520; --mid: #945520; --soft: #703F18; }
+  [data-mode='dark'] .app[data-section='today'] { --sky: #4A1F1E; --far: #6B2F2A; --near: #8A4032; --mid: #8A4032; --soft: #6B2F2A; }
   [data-mode='dark'] .app[data-section='nutrition'] { --sky: #123A2B; --far: #1C5040; --near: #28694F; --mid: #28694F; --soft: #1C5040; }
   [data-mode='dark'] .app[data-section='train'] { --sky: #2A2158; --far: #3A2F73; --near: #4A3D8E; --mid: #4A3D8E; --soft: #3A2F73; }
   [data-mode='dark'] .app[data-section='body'] { --sky: #113A5A; --far: #1D5078; --near: #2B6A98; --mid: #2B6A98; --soft: #1D5078; }

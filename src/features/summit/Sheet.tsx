@@ -39,7 +39,7 @@ export const Sheet = () => {
     <Page tabs={<SummitTabs at="sheet" />} title={t('Sheet')}>
       <div className="mosaic">
         <Tile tone="coral" onClick={() => setSide('vitality')} art={<Heart x={122} y={132} s={0.8} fill="#D9405E" />}><Fact label={t('Vitality')} value={hearts} unit={`/ ${MAX_HEARTS}`} size={38} /><Hearts n={hearts} /><span className="sm" style={{ marginTop: 6, width: '50%' }}>{t('{die} in the events', { die: dieFor(hearts) })}</span></Tile>
-        <Tile tone="night" onClick={() => setSide('determination')} art={<><Stars at={[[156, 60]]} /><Flame x={130} y={134} s={0.72} /><Ground d="M-5 158L178 152V180H-5Z" fill="#12203B" /></>}><Fact label={t('Determination')} value={flames} unit={`/ ${MAX_FLAMES}`} size={38} /><Flames n={flames} /><span className="sm" style={{ marginTop: 6, width: '58%' }}>{t('Rolls a die again')}</span></Tile>
+        <Tile tone="night" onClick={() => setSide('determination')} art={<><Stars at={[[156, 60]]} /><Flame x={130} y={134} s={0.72} /><Ground d="M-5 158L178 152V180H-5Z" fill="#293566" /></>}><Fact label={t('Determination')} value={flames} unit={`/ ${MAX_FLAMES}`} size={38} /><Flames n={flames} /><span className="sm" style={{ marginTop: 6, width: '58%' }}>{t('Rolls a die again')}</span></Tile>
       </div>
       <Companions />
       <section className="card" id="star">

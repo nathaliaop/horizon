@@ -14,7 +14,7 @@
         <item name="android:backgroundDimEnabled">false</item>
     </style>
     <color name="night">#B04125</color>
-    <color name="paper">#FFE8BE</color>
-    <color name="ink">#3E1E0A</color>
-    <color name="violet">#C6510D</color>
+    <color name="paper">#FFEBC9</color>
+    <color name="ink">#2A2A66</color>
+    <color name="violet">#B8500F</color>
 </resources>

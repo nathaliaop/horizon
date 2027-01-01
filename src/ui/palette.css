@@ -1,17 +1,17 @@
 /* Generated once from the approved Mosaico boards. Each section has its own paper. */
-[data-section='today'] { --ink: #3E1E0A; --deep: #7A3E0E; --accent: #FF8C24; --mid: #FFA84C; --soft: #FFCF85; --pale: #FFE8BE; --sheet: #FFFBF2; --sun: #FFCF5C; --on: #3E1E0A; }
+[data-section='today'] { --ink: #2A2A66; --deep: #45459C; --accent: #FF9130; --mid: #FFAB52; --soft: #FFCF8A; --pale: #FFEBC9; --sheet: #FFFBF1; --sun: #FFDC55; --on: #2A2A66; }
 [data-section='nutrition'] { --ink: #123F2F; --deep: #1D6443; --accent: #2C8049; --mid: #6DB65B; --soft: #A9D67E; --pale: #DFF1C8; --sheet: #F8FCF0; --sun: #FFD451; --on: #F8FCF0; }
 [data-section='train'] { --ink: #2C2154; --deep: #4A3A8C; --accent: #6B4FC0; --mid: #9D86DE; --soft: #C7B9F0; --pale: #E9E2FB; --sheet: #FAF8FF; --sun: #FFCF5C; --on: #FFFFFF; }
 [data-section='body'] { --ink: #12355B; --deep: #1F5283; --accent: #2A72A8; --mid: #5AA0CB; --soft: #9ACBE4; --pale: #D2EAF5; --sheet: #F4FAFD; --sun: #FFDF8A; --on: #F4FAFD; }
 [data-section='climb'], [data-section='sheet'] { --ink: #4A1238; --deep: #8A2A5C; --accent: #B52E68; --mid: #DD7BA2; --soft: #F3B4CC; --pale: #FBDCE7; --sheet: #FFF7FA; --sun: #FFD25E; --on: #FFFFFF; }
 [data-section='setup'] { --ink: #12383D; --deep: #20606A; --accent: #1F7580; --mid: #6FB3B8; --soft: #A9D8D8; --pale: #D3EEEA; --sheet: #F6FCFB; --sun: #FFCE54; --on: #FFFFFF; }
-[data-mode='dark'] [data-section='today'] { --ink: #FFF3E0; --deep: #F5C48B; --accent: #FF9E38; --mid: #8F4F1C; --soft: #663814; --pale: #241408; --sheet: #3D2310; --sun: #FFCF5C; --on: #241408; }
+[data-mode='dark'] [data-section='today'] { --ink: #FFEDE4; --deep: #F3B9A6; --accent: #FF9A3C; --mid: #A8443C; --soft: #7E2F30; --pale: #330F14; --sheet: #521C22; --sun: #FFDC55; --on: #330F14; }
 [data-mode='dark'] [data-section='nutrition'] { --ink: #E9F7E4; --deep: #A3CFAE; --accent: #6CC07A; --mid: #2F7A55; --soft: #24604A; --pale: #0A2318; --sheet: #15392B; --sun: #FFD451; --on: #0B1F18; }
 [data-mode='dark'] [data-section='train'] { --ink: #F1EDFF; --deep: #C0B5F0; --accent: #A78FF5; --mid: #574A9C; --soft: #3F3578; --pale: #110D30; --sheet: #2D2560; --sun: #FFCF5C; --on: #17132F; }
 [data-mode='dark'] [data-section='body'] { --ink: #E4F3FC; --deep: #A0C8E2; --accent: #5FB0E0; --mid: #2F6F9E; --soft: #22557B; --pale: #06233A; --sheet: #123A58; --sun: #FFDF8A; --on: #06233A; }
 [data-mode='dark'] [data-section='climb'], [data-mode='dark'] [data-section='sheet'] { --ink: #FFE8F3; --deep: #EFB3D0; --accent: #FF8DBB; --mid: #9A3F78; --soft: #6F2A58; --pale: #300C2C; --sheet: #4C1A45; --sun: #FFD25E; --on: #300C2C; }
 [data-mode='dark'] [data-section='setup'] { --ink: #E4F7F6; --deep: #A5D6D6; --accent: #6FD0CC; --mid: #2C7078; --soft: #1F575C; --pale: #04262A; --sheet: #113E43; --sun: #FFCE54; --on: #04262A; }
-.t-night { --tile: #1F355C; --tile-ink: #FAF8FF; --bar: #FFCF5C; }
-[data-mode='dark'] .t-night { --tile: #1D335B; --tile-ink: #F3F7FF; --bar: #FFCF5C; }
+.t-night { --tile: #3D4D88; --tile-ink: #FAF8FF; --bar: #FFCF5C; }
+[data-mode='dark'] .t-night { --tile: #3A4685; --tile-ink: #F3F6FF; --bar: #FFCF5C; }
 /* Quiet paper: every tile is the section's own paper, and only its drawing has other colours. The night is the one dark sheet. */
 :is(.t-coral, .t-yellow, .t-green, .t-blue, .t-lilac, .t-pink, .t-aqua, .t-orange) { --tile: var(--sheet); --tile-ink: var(--ink); --bar: var(--accent); }
